@@ -6,9 +6,33 @@ K-SCSL is a research program in discrete geometry, balanced ternary computation 
 
 ## The author’s theory
 
+[![Figure 1. Architecture of the levels and topological inversion](docs/K-SCSL_Scheme_1_Architecture_and_Torus.png)](docs/K-SCSL_Scheme_1_Architecture_and_Torus.png)
+
+**Figure 1.** Architecture of the levels and topological inversion · [Original PDF · Russian](docs/K-SCSL_Scheme_1_Architecture_and_Torus.pdf)
+
 In K-SCSL, the 27 vertices of the 26-simplex close onto a single cell. The axis of Fullness passes through every center. The balanced four-dimensional Pleroma gives the model its account of nonlocality. The Aperture of Perception connects the local observer to this structure. The [three-part preprint](research/PREPRINT.txt) develops the geometry, the sixth-degree field potential and [26 formulas with their physical interpretations](README.md#meaning).
 
+[![Figure 2. The 27-node core, its spectrum and impulse propagation](docs/K-SCSL_Scheme_2_Core27_and_Spectra.png)](docs/K-SCSL_Scheme_2_Core27_and_Spectra.png)
+
+**Figure 2.** The 27-node core, its spectrum and impulse propagation · [Original PDF · Russian](docs/K-SCSL_Scheme_2_Core27_and_Spectra.pdf)
+
+The Pleroma couples to the central node. Part II describes the three minima of the field potential, their mediation barrier and wave propagation in the cell.
+
+[![Figure 3. Projection of the Pleroma and the sixth-degree field potential](docs/K-SCSL_Scheme_3_Pleroma_and_Lagrangian.png)](docs/K-SCSL_Scheme_3_Pleroma_and_Lagrangian.png)
+
+**Figure 3.** Projection of the Pleroma and the sixth-degree field potential · [Original PDF · Russian](docs/K-SCSL_Scheme_3_Pleroma_and_Lagrangian.pdf)
+
+Part III connects the 26 peripheral directions to the author’s formulas for masses, mixing angles, cosmic expansion and the genetic code.
+
+[![Figure 4. The 26 formulas, cosmological balance and Hubble measurements](docs/K-SCSL_Scheme_4_26_Fundamental_Constants.png)](docs/K-SCSL_Scheme_4_26_Fundamental_Constants.png)
+
+**Figure 4.** The 26 formulas, cosmological balance and Hubble measurements · [Original PDF · Russian](docs/K-SCSL_Scheme_4_26_Fundamental_Constants.pdf)
+
 The [four predictions](README.md#predictions) concern CMB polarization at 60° and 90°, early galaxies on an E₆ framework, the muon magnetic moment and coherence in a 27-qubit array.
+
+[![Figure 5. The aperture of perception and experimental predictions](docs/K-SCSL_Scheme_5_Diaphragm_and_Falsifiability.png)](docs/K-SCSL_Scheme_5_Diaphragm_and_Falsifiability.png)
+
+**Figure 5.** The aperture of perception and experimental predictions · [Original PDF · Russian](docs/K-SCSL_Scheme_5_Diaphragm_and_Falsifiability.pdf)
 
 ## Mathematical analysis and open proofs
 
