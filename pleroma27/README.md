@@ -1,5 +1,11 @@
 # PLEROMA-27 (KP27)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25661656.svg)](https://doi.org/10.5281/zenodo.25661656)
+
+K-SCSL · [10.5281/zenodo.25661656](https://doi.org/10.5281/zenodo.25661656) · v1.0.0 · [10.5281/zenodo.25661657](https://doi.org/10.5281/zenodo.25661657) · Kretov Matrix 3.0 · [10.5281/zenodo.24959836](https://doi.org/10.5281/zenodo.24959836)
+
+**[PLEROMA-27 Ω (Omega)](#pleroma-27-ω-omega)** · [Streaming PyTorch core](pleroma27_omega.py)
+
 **Kretov Pleroma-27 · Post-Transformer Symplectic Ternary Architecture**
 
 [Valentin A. Kretov](https://orcid.org/0009-0008-8133-6169) · **v0.2** · [Single-file PyTorch implementation](pleroma27_core.py) · [K-SCSL theory](../README.en.md) · [Explore the cell in 3D](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/resonances/)
@@ -216,6 +222,95 @@ The Transformer was faster at 729 samples. From 729 to 6,561 samples, median lat
 | TF+ports | 1973 | 0 | FP32 | 32.000 | 7.892 | 7.919 |
 
 One kB is 1,000 bytes. KP27 stores 1,872 trits in three matrices. Their packed payload takes 375 bytes including padding. Three FP32 scales add 12 bytes and 86 remaining FP32 parameters add 344 bytes. **375 + 12 + 344 = 731 bytes**. Fixed graph and model buffers bring the full tensor state to 12,477 bytes, larger than the Transformer state. State sizes exclude serialization headers, optimizer state and activations.
+
+## PLEROMA-27 Ω (Omega)
+
+[Omega source](pleroma27_omega.py) · [Reference run](pleroma27_omega_benchmark.txt) · [Original KP27 v0.2](pleroma27_core.py)
+
+Omega processes eight real channels per time step. A stream can continue across arbitrary chunk boundaries, including inside a 27-token cell. Each stream has its own carry. All streams using one model share its learned weights.
+
+### Run from the repository root
+
+Python 3.10+ and PyTorch 2.x. No external data or pretrained weights are required.
+
+```bash
+python3 pleroma27/pleroma27_omega.py
+python3 pleroma27/pleroma27_omega.py --packed
+python3 pleroma27/pleroma27_omega.py --compile --backend aot_eager --test-only
+python3 pleroma27/pleroma27_omega.py --packed --compile --test-only
+python3 pleroma27/pleroma27_omega.py --tokens 100000 --threads 1
+```
+
+```python
+import torch
+from pleroma27.pleroma27_omega import KretovPleroma27Omega
+
+model = KretovPleroma27Omega().eval()
+x = torch.sin(torch.arange(54 * 8).reshape(1, 54, 8) * 0.01)
+first, carry = model.stream(x[:, :17])
+last, carry = model.stream(x[:, 17:], carry)
+torch.testing.assert_close(torch.cat([first, last], dim=1), model(x))
+mse_before_updates, changed_trits, train_state = model.online_resonator_step(
+    x, x.roll(1, dims=-1), final=False
+)
+```
+
+For next-token regression, align the target one time step ahead. Continue online training in multiples of 27 tokens. Use the default final=True for a terminal partial cell. Serialize updates per model and save its state_dict together with the carry.
+
+### Five mechanisms
+
+1. **Crystal initialization.** The 112 integer roots and 128 even spinors form a 240 × 8 matrix R with RᵀR = 60I. Tensor products of the three path eigenvectors give an exact basis for L₂₇. Restricting the eight low modes to the corners and normalizing their columns gives the frame used to rotate eight orthogonal roots. The first four rows initialize P34. Its transpose P43 satisfies P34 P43 = I₄.
+2. **Causal self-closing torus.** The directed graph admits only earlier samples. Node 13 receives the preceding hub state. Ports are quarantined until their opposite partners arrive. Even residuals feed the next hub, while odd residuals persist in separate vacuum memory. Every 27 samples close a cell, every 729 samples close a group and every 19,683 samples refresh the E₈ response tanh(bRᵀ)R/60 inside the recurrent update. Padding never commits a fictitious token. The carry is an O(1) summary at fixed batch size and width.
+3. **Bit-ternary engine.** Two uint8 masks store positive and negative trits. For each activation plane X and masks P, N, the signed count is popcount((X AND (P OR N)) XOR N) − popcount(N). The top INT8 plane contributes with weight −128. The default CPU path caches signed indices and sums gathered integers. Both kernels are checked against exact integer results. Scaling, field evolution and gateway updates use floating point.
+4. **Adaptive velocity Verlet.** V(q) = μ²q²(q² − 1)²/2. Two consecutive small energy and displacement changes freeze an individual trajectory. The hub energy trace records the central drift. Eager mode exits once all trajectories stop. Compiled mode masks the remaining steps for a fixed graph. A causal median gate protects the non-port backbone, and a two-sample predictor bounds port innovations.
+5. **Online resonance.** Inverse kicks and drift reconstruct the local phase and transport its error covector using the recorded step counts. The update uses no activation tape, loss.backward() or optimizer. Accumulated tension crosses ±1/√3 to move a trit one well. A Hebbian update followed by polar orthogonalization rotates P34. A regularized 13-feature least-squares delta updates the continuous readout. The reported learning curve measures all three updates together.
+
+### Streaming and storage
+
+Reference run on PyTorch 2.16.0+cpu, one thread, batch 1, FP32, 729-token chunks. One token is an eight-channel signal sample. The benchmark generates chunks during timing.
+
+| Tokens processed | Carry bytes | Process RSS (KiB) |
+|---:|---:|---:|
+| 729 | 1,104 | 292,228 |
+| 19,683 | 1,104 | 292,228 |
+| 39,366 | 1,104 | 292,228 |
+| 52,488 | 1,104 | 292,228 |
+
+**39,979 tokens/s** in 1.313 s. A second run processed the same stream at 37,831 tokens/s in 1.387 s with the same checksum. The carry comprises four 8-vectors, three 8-channel odd modes and a 27 × 8 partial cell, totaling 272 FP32 values plus two counters budgeted as int64. The 1,104-byte figure excludes Python object overhead, model buffers, temporary tensors and caller-owned input/output.
+
+### Online learning
+
+One pass uses a batch of twelve 27-token signals. Eight other signals with different phases and time offsets measure generalization to the same channel mapping. The target is 0.72 roll(x, 1) − 0.18x + 0.1 sin(2x), with roll along channels.
+
+| Pass | Repeated batch MSE | Held-out MSE | Trit changes |
+|---:|---:|---:|---:|
+| 0 | 0.09490135 | 0.02856528 | 0 |
+| 1 | 0.00747889 | 0.00290750 | 12 |
+| 2 | 0.00036847 | 0.00034231 | 12 |
+| 3 | 0.00008941 | 0.00009217 | 7 |
+
+Held-out MSE fell by **310×** after three passes. The inverse phase derivative is checked independently by central finite differences.
+
+### Impulses at −6 dB
+
+A fresh model receives 48 cells with one impulse or one opposing pair per cell. Ratios divide input noise power by output MSE against the clean signal. The last column compares noisy and clean hub outputs. Clean reconstruction MSE was 0.00087172352.
+
+| Injection | Input MSE | Output MSE | Ratio | Max hub change |
+|---|---:|---:|---:|---:|
+| Antipodal | 0.1704155 | 0.0120753 | 14.11× | 2.98e−8 |
+| Single port | 0.1704154 | 0.0064662 | 26.35× | 0.0165 |
+| Outside ports | 0.1704154 | 0.0008939 | 190.63× | 0.00698 |
+
+### CPU timing
+
+| Operation on 128 × 27 inputs and 27 outputs | Median ms |
+|---|---:|
+| Packed XOR and population count | 1.72554 |
+| Indexed integer dot | 0.03663 |
+| Quantization, indexed dot and scaling | 0.09142 |
+| Dense FP32 dot | 0.00566 |
+
+The indexed dot was 47.1× faster than the packed emulation. Dense FP32 was fastest on this CPU. On a zero-field cell the adaptive Verlet loop used 2 of 12 steps, taking 0.2712 ms versus 1.4254 ms for the full masked loop (**5.26×**). This timing isolates the integrator.
 
 ## Citation
 

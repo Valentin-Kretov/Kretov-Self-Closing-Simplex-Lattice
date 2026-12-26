@@ -1,0 +1,24 @@
+Kretov PLEROMA-27 Ω | torch 2.16.0+cpu | cpu | threads 1
+Hub | max absolute energy drift 2.533e-07 | steps 2
+PASS  E8 / graph / packed int8 / causality / carry / ports / inverse / phase derivative
+Online | repeated MSE | held-out MSE | trit changes
+     0 |   0.09490135 |   0.02856528 | -
+     1 |   0.00747889 |   0.00290750 | 12
+     2 |   0.00036847 |   0.00034231 | 12
+     3 |   0.00008941 |   0.00009217 | 7
+Clean MSE 0.00087172352
+antipodal    -6 dB | raw 0.1704155 | output 0.0120753 | MSE ratio 14.11x | hub max Δ 2.98e-08
+single port  -6 dB | raw 0.1704154 | output 0.0064662 | MSE ratio 26.35x | hub max Δ 0.0165
+off-port     -6 dB | raw 0.1704154 | output 0.0008939 | MSE ratio 190.63x | hub max Δ 0.00698
+INT8 packed dot   128x27x27  1.72554 ms  74,179 rows/s
+INT8 indexed      128x27x27  0.03663 ms  3,494,626 rows/s
+scales + indexed  128x27x27  0.09142 ms  1,400,204 rows/s
+FP32 dense dot    128x27x27  0.00566 ms  22,603,859 rows/s
+Quiet Verlet 2/12 steps | adaptive 0.2712 ms | masked full 1.4254 ms | 5.26x
+Tokens | state bytes* | process RSS KiB | CUDA live bytes
+   729 |         1104 |          292228 | -
+ 19683 |         1104 |          292228 | -
+ 39366 |         1104 |          292228 | -
+ 52488 |         1104 |          292228 | -
+* tensor payload + two int64 counters. RSS before loop 292228 KiB.
+39,979 tokens/s | 1.313 s | checksum 0.05785449
