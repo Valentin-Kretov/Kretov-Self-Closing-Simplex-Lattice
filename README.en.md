@@ -1,5 +1,9 @@
 # Kretov Self-Closing Simplex Lattice (K-SCSL)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25661656.svg)](https://doi.org/10.5281/zenodo.25661656)
+
+K-SCSL · [10.5281/zenodo.25661656](https://doi.org/10.5281/zenodo.25661656) · v1.0.0 · [10.5281/zenodo.25661657](https://doi.org/10.5281/zenodo.25661657) · Kretov Matrix 3.0 · [10.5281/zenodo.24959836](https://doi.org/10.5281/zenodo.24959836)
+
 **[Valentin Alexandrovich Kretov](https://orcid.org/0009-0008-8133-6169)** · [GitHub](https://github.com/Valentin-Kretov) · [Русский](README.md)
 
 **[PLEROMA-27 (KP27) · Post-Transformer Symplectic Ternary AI Architecture](pleroma27/)**
