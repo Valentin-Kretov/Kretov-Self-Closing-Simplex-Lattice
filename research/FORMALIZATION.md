@@ -794,6 +794,7 @@ python3 research/alpha_correction.py
 python3 research/vacuum_curvatures.py
 python3 research/gauge_and_metric.py
 python3 research/observables.py
+python3 research/verify_weights.py
 python3 verify.py
 ~~~
 
@@ -807,6 +808,9 @@ python3 verify.py
 | [vacuum_curvatures.py](vacuum_curvatures.py) | Контрасты 3/13 и 13/12, квадрат зазора 2/9, отдельный контроль масс |
 | [gauge_and_metric.py](gauge_and_metric.py) | Заряд, второй порядок схемы Верле, тензор дисперсии и скорость фазовой моды |
 | [observables.py](observables.py) | Уравнение Ляпунова, чётность, дефекты, группы симметрии, геометрические углы, рост и портовая амплитуда |
+| [verify_weights.py](verify_weights.py) | 243/243 спектральных весов, тождество $216 W_9 = 4^{3-h}$ и зеркальная симметрия $L_{\mathrm{norm}}$ |
 | [verify.py](../verify.py) | Проверки работ 01–02, воспроизведение 54 строк равновесий и 351 цикла |
+
+[Единая периодическая таблица резонансов реальности Кретова](K-SCSL-Resonances.md) · [Интерактивный 3D-калькулятор](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/resonances/)
 
 Запускайте команды по отдельности без флага оптимизации Python. Корневой скрипт проверяет исходные исследования и не заменяет тесты разделов 7–10. Проверки функций и операторов не требуют загрузки экспериментальных данных.
