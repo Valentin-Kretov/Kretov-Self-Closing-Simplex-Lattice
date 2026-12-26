@@ -2,6 +2,8 @@
 
 **[Valentin Alexandrovich Kretov](https://orcid.org/0009-0008-8133-6169)** · [GitHub](https://github.com/Valentin-Kretov) · [Русский](README.md)
 
+**[PLEROMA-27 (KP27) · Post-Transformer Symplectic Ternary AI Architecture](pleroma27/)**
+
 K-SCSL is a research program in discrete geometry, balanced ternary computation and mathematical physics. [Kretov Matrix 3.0](https://github.com/Valentin-Kretov/Kretov-Matrix-3.0) is its **local three-dimensional core**. Its 26 peripheral sites surround one center. The program asks how much information about the whole structure survives in a local observation.
 
 ## The author’s theory
@@ -35,6 +37,8 @@ The [four predictions](README.md#predictions) concern CMB polarization at 60° a
 **Figure 5.** The aperture of perception and experimental predictions · [Original PDF · Russian](docs/K-SCSL_Scheme_5_Diaphragm_and_Falsifiability.pdf)
 
 ## Mathematical analysis and open proofs
+
+**[PLEROMA-27 (KP27) · Post-Transformer Symplectic Ternary AI Architecture](pleroma27/)**
 
 [The Pleroma action and reciprocal coupling](research/FORMALIZATION.md) are developed separately from the author’s text.
 
