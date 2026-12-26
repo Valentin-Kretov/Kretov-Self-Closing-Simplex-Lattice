@@ -1,0 +1,36 @@
+# Kretov Self-Closing Simplex Lattice (K-SCSL)
+
+**[Valentin Alexandrovich Kretov](https://orcid.org/0009-0008-8133-6169)** · [GitHub](https://github.com/Valentin-Kretov) · [Русский](README.md)
+
+K-SCSL is a research program in discrete geometry, balanced ternary computation and mathematical physics. [Kretov Matrix 3.0](https://github.com/Valentin-Kretov/Kretov-Matrix-3.0) is its **local three-dimensional core**. Its 26 peripheral sites surround one center. The program asks how much information about the whole structure survives in a local observation.
+
+## What can a zero reading conceal?
+
+Imagine two cells sharing a center and six ports. Each port reads zero at every tick, even though its two inputs may be changing. When the two sides can be read separately, the difference between their contributions can reveal a two-cycle. The number of distinguishable states depends on the wiring and the observation rule.
+
+| Cell model | Edges per cell | Equilibria with all ports neutral | Ordered two-sample readings |
+|---|---:|---:|---:|
+| Dual tetrahedral incidence graph | 50 | 27 | 361 |
+| Open coordinate grid | 54 | 27 | 729 |
+
+These counts assume antipodal trits, a pinned center and synchronous updates by the negative sign of the neighbor sum. Both models have 351 two-cycles in the recurrent sector with constantly neutral ports. Only the coordinate grid distinguishes all 729 phases and fixed states with this readout. The cycle pairs correspond to the edges of a 26-simplex. A global torus remains a conjecture.
+
+## Read the studies
+
+- [01 · Central response](research/K-SCSL-01.md) derives the weights 1, 6, 12 and 8 divided by 27 from the spectral measure at the central site. It also examines a coupled nonlinear field with three potential minima.
+- [02 · Hidden motion](research/K-SCSL-02.md) gives a constructive proof, the full [state table](research/states.csv) and [cycle table](research/cycles.csv). Three adaptive trit readings recover a hidden equilibrium on the coordinate grid. Three fixed sensors distinguish at most 23 possibilities.
+- [Research memorandum](README.md) develops the philosophical setting and 26 proposed numerical correspondences. The finite computations do not establish physical constants, particle identities, a theory of gravity or a mechanism of consciousness.
+
+## Reproduce the results
+
+Download the repository and run the following command at its root with Python 3.10 or later. No third-party packages are needed.
+
+~~~bash
+python3 verify.py
+~~~
+
+The runner checks both studies, regenerates the data in a temporary directory and compares every row. To include a comparison with the local core, pass the path to a checkout of [Kretov Matrix 3.0 at 25c5863](https://github.com/Valentin-Kretov/Kretov-Matrix-3.0/tree/25c5863794f69638cd845783c61d72fde296aca2).
+
+## Citation
+
+Kretov, Valentin Alexandrovich. *Kretov Self-Closing Simplex Lattice (K-SCSL)*. Cite the study number, [GitHub repository](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice) and commit used. [ORCID 0009-0008-8133-6169](https://orcid.org/0009-0008-8133-6169) · [CITATION.cff](CITATION.cff)
