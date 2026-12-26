@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Исследования и вычислительные проверки K-SCSL</title><meta name="description" content="Препринт, статьи, таблицы состояний и циклов, исходный код Python и результаты проверок модели Кретова."><meta name="author" content="Valentin Alexandrovich Kretov">
+<link rel="canonical" href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/research.html"><link rel="stylesheet" href="style.css">
+<meta property="og:title" content="Исследования и вычислительные проверки K-SCSL"><meta property="og:type" content="article"><meta property="og:url" content="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/research.html"><meta property="og:description" content="Препринт, статьи, таблицы состояний и циклов, исходный код Python и результаты проверок модели Кретова.">
+<meta name="citation_title" content="Исследования и вычислительные проверки K-SCSL"><meta name="citation_author" content="Kretov, Valentin Alexandrovich"><meta name="citation_publication_date" content="2026/12/26"><meta name="citation_language" content="ru">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "headline": "Исследования и вычислительные проверки K-SCSL", "name": "Исследования и вычислительные проверки K-SCSL", "url": "https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/research.html", "description": "Препринт, статьи, таблицы состояний и циклов, исходный код Python и результаты проверок модели Кретова.", "inLanguage": "ru", "author": {"@type": "Person", "@id": "https://orcid.org/0009-0008-8133-6169", "name": "Valentin Alexandrovich Kretov", "alternateName": "Кретов Валентин Александрович", "sameAs": ["https://github.com/Valentin-Kretov", "https://orcid.org/0009-0008-8133-6169"]}}</script></head>
+<body><nav><a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/">K-SCSL / RU</a><a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/en.html">English</a><a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/foundations.html">Истоки</a><a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/center.html">01 · Центр</a><a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/cycles.html">02 · Циклы</a><a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/research.html">Данные</a><a href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice">GitHub ↗</a></nav><main><h1 id="исследования-k-scsl">Исследования K-SCSL</h1>
+<p><strong>Автор — <a href="https://orcid.org/0009-0008-8133-6169">Кретов Валентин Александрович</a></strong> · <a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/">Меморандум</a> · <a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/en.html">English</a></p>
+<p><a href="https://github.com/Valentin-Kretov/Kretov-Matrix-3.0">«Матрица Кретова 3.0»</a> задаёт локальное троичное ядро K-SCSL. Для воспроизведения исходного правила сохранена <a href="https://github.com/Valentin-Kretov/Kretov-Matrix-3.0/tree/25c5863794f69638cd845783c61d72fde296aca2">ссылка на точную редакцию ядра</a>.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Работа</th>
+<th>Проверка</th>
+<th>Данные</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/center.html">01. Что видит центр?</a></td>
+<td><a href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/research/verify_kscsl.py">Спектр, проекции и поле</a></td>
+<td><a href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/research/results-01.txt">Результаты</a></td>
+</tr>
+<tr class="even">
+<td><a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/cycles.html">02. Ноль на границе и движение внутри</a></td>
+<td><a href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/research/verify_hidden.py">Равновесия</a> · <a href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/research/cycles.py">Циклы</a> · <a href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/research/crosscheck.py">Сверка с ядром</a></td>
+<td><a href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/research/states.csv">54 строки</a> · <a href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/research/cycles.csv">351 цикл</a> · <a href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/research/results-02.txt">Результаты</a></td>
+</tr>
+</tbody>
+</table>
+<p>Из корня репозитория запустите <code>python3 verify.py</code>. Для дополнительной сверки с ядром укажите путь к его локальной копии вторым аргументом команды, например <code>python3 verify.py ../Kretov-Matrix-3.0</code>. Используется стандартная библиотека Python 3.10+. Строки со знаками и нулями в CSV читаются как текст.</p>
+<h2 id="история-замысла">История замысла</h2>
+<p><a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/foundations.html">От полярного нуля к диафрагме восприятия</a> — редакционное изложение первичных рассуждений. <a href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/research/PREPRINT.txt">Препринт и дополнение</a> сохранены как историческая редакция. В ней есть предварительные формулировки и фрагменты кода. Уточнения о спектре, проекции и границах физических интерпретаций изложены в меморандуме и работах 01–02. Для повторения расчётов используйте проверяемые скрипты из таблицы.</p>
+</main>
+<footer><a href="https://orcid.org/0009-0008-8133-6169">© Кретов Валентин Александрович · ORCID</a> · <a href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/research/README.md">GitHub</a> · <a href="sitemap.xml">Sitemap</a></footer></body></html>

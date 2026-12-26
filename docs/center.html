@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Что видит центр? Спектр Матрицы Кретова · K-SCSL 01</title><meta name="description" content="Какие моды доступны центру ячейки из 27 узлов? Спектральные веса, симметрии и расчёт отклика на двух графах."><meta name="author" content="Valentin Alexandrovich Kretov">
+<link rel="canonical" href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/center.html"><link rel="stylesheet" href="style.css">
+<meta property="og:title" content="Что видит центр? Спектр Матрицы Кретова · K-SCSL 01"><meta property="og:type" content="article"><meta property="og:url" content="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/center.html"><meta property="og:description" content="Какие моды доступны центру ячейки из 27 узлов? Спектральные веса, симметрии и расчёт отклика на двух графах.">
+<meta name="citation_title" content="Что видит центр? Спектр Матрицы Кретова · K-SCSL 01"><meta name="citation_author" content="Kretov, Valentin Alexandrovich"><meta name="citation_publication_date" content="2026/12/26"><meta name="citation_language" content="ru">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Что видит центр? Спектр Матрицы Кретова · K-SCSL 01", "name": "Что видит центр? Спектр Матрицы Кретова · K-SCSL 01", "url": "https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/center.html", "description": "Какие моды доступны центру ячейки из 27 узлов? Спектральные веса, симметрии и расчёт отклика на двух графах.", "inLanguage": "ru", "author": {"@type": "Person", "@id": "https://orcid.org/0009-0008-8133-6169", "name": "Valentin Alexandrovich Kretov", "alternateName": "Кретов Валентин Александрович", "sameAs": ["https://github.com/Valentin-Kretov", "https://orcid.org/0009-0008-8133-6169"]}}</script></head>
+<body><nav><a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/">K-SCSL / RU</a><a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/en.html">English</a><a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/foundations.html">Истоки</a><a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/center.html">01 · Центр</a><a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/cycles.html">02 · Циклы</a><a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/research.html">Данные</a><a href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice">GitHub ↗</a></nav><main><h1 id="k-scsl-01.-что-видит-центр">K-SCSL · 01. Что видит центр?</h1>
+<p><strong>Самозамкнутая симплексная решётка Кретова</strong><br />
+Автор исследовательской концепции — <a href="https://orcid.org/0009-0008-8133-6169">Кретов Валентин Александрович</a><br />
+Математическое приложение к <a href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/README.md">меморандуму K-SCSL</a></p>
+<blockquote>
+<p>Можно ли по отклику одной точки восстановить устройство целого?</p>
+</blockquote>
+<p>Для координатной ячейки Кретова ответ зависит от того, что именно мы хотим восстановить. Центральный импульс сохраняет в спектре точный счёт узлов четырёх оболочек. В то же время целые семейства направленных возмущений проходят мимо центрального измерения. Эта двойственность даёт математическое содержание понятию диафрагмы.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Что задано</th>
+<th>Что следует</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Четыре равноправных канала с исключением общего среднего</td>
+<td>Тетраэдр направлений, его инверсия и шесть осевых портов</td>
+</tr>
+<tr class="even">
+<td>26-симплекс с вершинами, размеченными троичными адресами</td>
+<td>Ортогональная проекция на ячейку с 23 скрытыми линейными направлениями</td>
+</tr>
+<tr class="odd">
+<td>Открытая ячейка с 54 одинаковыми связями</td>
+<td>Четыре спектральных веса центрального импульса в отношении 1 : 6 : 12 : 8</td>
+</tr>
+<tr class="even">
+<td>Один датчик в центре и линейная динамика на графе</td>
+<td>Четыре доступные комбинации начального поля и 23 невидимые</td>
+</tr>
+<tr class="odd">
+<td>Дополнительная динамическая координата и взаимная связь</td>
+<td>Два состояния с одинаковым исходным полем различаются по ускорению центра</td>
+</tr>
+</tbody>
+</table>
+<p>Здесь и далее центр <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> — адрес, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ψ</mi><mi>C</mi></msub><annotation encoding="application/x-tex">\psi_C</annotation></semantics></math> — измеряемая амплитуда, а <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mn>0</mn><mi>∞</mi></msub><annotation encoding="application/x-tex">0_\infty</annotation></semantics></math> — смысл Полноты в авторской онтологии. Эти три обозначения отвечают на разные вопросы. Математические утверждения ниже относятся к определённым операторам и не требуют предположений о природе сознания.</p>
+<h2 id="четыре-канала-и-три-направления">1. Четыре канала и три направления</h2>
+<p>Пусть <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math> — четыре вещественные амплитуды. Введём матрицу</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>B</mi><mo>=</mo><mi>H</mi><mi>/</mi><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H=\begin{pmatrix}
+1&amp;1&amp;-1&amp;-1\\
+1&amp;-1&amp;1&amp;-1\\
+1&amp;-1&amp;-1&amp;1
+\end{pmatrix},\qquad B=H/2.
+</annotation></semantics></math></p>
+<p>Строки <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> ортонормированы, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mn>𝟏</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">B\mathbf1=0</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>B</mi><mi>𝖳</mi></msup><mi>B</mi><mo>=</mo><mi>I</mi><mo>−</mo><mn>𝟏</mn><msup><mn>𝟏</mn><mi>𝖳</mi></msup><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">B^\mathsf TB=I-\mathbf1\mathbf1^\mathsf T/4</annotation></semantics></math>. Значит, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> записывает ортогональную проекцию из README в трёх координатах без искажения длины в гиперплоскости нулевой суммы. Скрытая координата <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><msup><mn>𝟏</mn><mi>𝖳</mi></msup><mi>Φ</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">m=\mathbf1^\mathsf T\Phi/2</annotation></semantics></math> дополняет их до ортонормированного базиса. Вся информация восстанавливается по формуле</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mo>=</mo><msup><mi>B</mi><mi>𝖳</mi></msup><mi>y</mi><mo>+</mo><mfrac><mi>m</mi><mn>2</mn></mfrac><mn>𝟏</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>y</mi><mo>=</mo><mi>B</mi><mi>Φ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Phi=B^\mathsf T y+\frac{m}{2}\mathbf1,\qquad y=B\Phi.
+</annotation></semantics></math></p>
+<p>При <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Phi=(2,2,2,2)</annotation></semantics></math> имеем <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y=0</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">m=4</annotation></semantics></math>. Для <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Phi=(0,0,0,0)</annotation></semantics></math> имеем тот же <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>, но <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m=0</annotation></semantics></math>. Так два различных состояния дают совершенно одинаковую видимую точку.</p>
+<p><strong>Как возникают шесть портов.</strong> Четыре столбца <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>i</mi></msub><annotation encoding="application/x-tex">b_i</annotation></semantics></math> матрицы <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> являются вершинами правильного тетраэдра. Их удвоение даёт четыре угла троичного куба, смена знака — остальные четыре. Шесть попарных сумм <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>+</mo><msub><mi>b</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">b_i+b_j</annotation></semantics></math> при <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i&lt;j</annotation></semantics></math> дают в точности <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><msub><mi>e</mi><mi>x</mi></msub><mo>,</mo><mi>±</mi><msub><mi>e</mi><mi>y</mi></msub><mo>,</mo><mi>±</mi><msub><mi>e</mi><mi>z</mi></msub></mrow><annotation encoding="application/x-tex">\pm e_x,\pm e_y,\pm e_z</annotation></semantics></math>. Середины рёбер удвоенного тетраэдра тем самым оказываются шестью вершинами октаэдра. Суммы двух перпендикулярных портов дают ещё 12 адресов. Вместе с центром получена вся ячейка.</p>
+<p>Четыре канала относятся к регистру. Для пяти вершин пентатопа используется другой проектор <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>5</mn></msub><annotation encoding="application/x-tex">P_5</annotation></semantics></math> ранга четыре. Амплитуды на пяти вершинах нельзя без указания базиса подставлять в матрицу <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>.</p>
+<h3 id="перебор-регистра-плеромы">Перебор регистра Плеромы</h3>
+<p>Для конечного эксперимента примем порядок символов <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mo>,</mo><mi>−</mi><mn>0</mn><mo>,</mo><mi>+</mi><mn>0</mn><mo>,</mo><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1,-0,+0,+1</annotation></semantics></math> и присвоим им равномерные коды 0, 1, 2, 3. Это дополнительное соглашение о расстояниях между символами. В частности, два вида покоя имеют разные коды. Перенос всех кодов на одну и ту же величину не меняет <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>.</p>
+<p>Два слова дают одинаковое показание тогда и только тогда, когда отличаются на целое кратное <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>𝟏</mn><annotation encoding="application/x-tex">\mathbf1</annotation></semantics></math>. Вычитая минимум из всех позиций, получаем единственного представителя с хотя бы одним нулём. Значит, из 256 слов получаются <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>4</mn><mn>4</mn></msup><mo>−</mo><msup><mn>3</mn><mn>4</mn></msup><mo>=</mo><mn>175</mn></mrow><annotation encoding="application/x-tex">4^4-3^4=175</annotation></semantics></math> показаний. Образ имеет столько прообразов, сколько допустимо сдвигов его представителя, то есть <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>−</mo><mo>max</mo><msub><mi>Φ</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">4-\max\Phi_{\mathrm{rep}}</annotation></semantics></math>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Видимый адрес</th>
+<th style="text-align: right;">Число адресов</th>
+<th style="text-align: right;">Слов на адрес</th>
+<th style="text-align: right;">Всего слов</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Центр</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td>Осевой порт</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="odd">
+<td>Середина ребра куба</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr class="even">
+<td>Угол</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="odd">
+<td><strong>Итого</strong></td>
+<td style="text-align: right;"><strong>27</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>62</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Чтобы проверить таблицу вручную, вычислим <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>B</mi><mi>𝖳</mi></msup><mi>y</mi></mrow><annotation encoding="application/x-tex">B^\mathsf T y</annotation></semantics></math> и вычтем его наименьшую координату. Для <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=(1,0,0)</annotation></semantics></math> получаем <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1,0,0)</annotation></semantics></math>, допускающее три сдвига. Для <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=(1,1,1)</annotation></semantics></math> получаем <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,0,0,0)</annotation></semantics></math>, допускающее два.</p>
+<p>Остальные 194 слова дают 148 различных показаний вне троичного набора. Поэтому переход всего регистра к 27 адресам потребует дополнительного правила считывания. Произвольное округление могло бы изменить симметрию. Удаление одной позиции, при котором остаётся 64 слова, решает другую задачу.</p>
+<h2 id="выворот-как-ортогональная-проекция">2. Выворот как ортогональная проекция</h2>
+<p>Обозначим через <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> все тройки из знаков <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1,0,+1</annotation></semantics></math>. Расположим их столбцами матрицы <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> размера <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>27</mn></mrow><annotation encoding="application/x-tex">3\times27</annotation></semantics></math>. В пространстве <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mn>27</mn></msup><annotation encoding="application/x-tex">\mathbb R^{27}</annotation></semantics></math> возьмём гиперплоскость <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><msup><mn>𝟏</mn><mo>⊥</mo></msup></mrow><annotation encoding="application/x-tex">U=\mathbf1^\perp</annotation></semantics></math>. Её размерность равна 26. Векторы</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>x</mi></msub><mo>=</mo><msub><mi>e</mi><mi>x</mi></msub><mo>−</mo><mfrac><mn>1</mn><mn>27</mn></mfrac><mn>𝟏</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>x</mi><mo>∈</mo><mi>X</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+v_x=e_x-\frac1{27}\mathbf1,\qquad x\in X,
+</annotation></semantics></math></p>
+<p>образуют в <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> правильный 26-симплекс, поскольку любые две его вершины разделяет расстояние <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>2</mn></msqrt><annotation encoding="application/x-tex">\sqrt2</annotation></semantics></math>. Здесь <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>x</mi></msub><annotation encoding="application/x-tex">e_x</annotation></semantics></math> — единичный вектор с меткой адреса <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.</p>
+<p><strong>Утверждение.</strong> Существует ортогональная проекция этого симплекса, которая с общим масштабным множителем даёт ровно 27 троичных адресов.</p>
+<p><strong>Доказательство.</strong> Каждый знак встречается по девять раз в каждой строке <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>. Сумма строки равна нулю, сумма квадратов равна 18. Разные строки ортогональны по независимости координат. Поэтому</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mn>𝟏</mn><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>A</mi><msup><mi>A</mi><mi>𝖳</mi></msup><mo>=</mo><mn>18</mn><msub><mi>I</mi><mn>3</mn></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>T</mi><mo>=</mo><mi>A</mi><mi>/</mi><msqrt><mn>18</mn></msqrt><mo>,</mo><mspace width="2.0em"></mspace><mi>T</mi><msub><mi>v</mi><mi>x</mi></msub><mo>=</mo><mi>x</mi><mi>/</mi><msqrt><mn>18</mn></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A\mathbf1=0,\qquad AA^\mathsf T=18I_3,\qquad
+T=A/\sqrt{18},\qquad Tv_x=x/\sqrt{18}.
+</annotation></semantics></math></p>
+<p>Ортопроектор в исходном пространстве равен <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mi>𝖳</mi></msup><mi>T</mi></mrow><annotation encoding="application/x-tex">T^\mathsf TT</annotation></semantics></math>. Матрица <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> даёт координаты проекции в ортонормированном базисе. После смены единицы длины на выходе получаем <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>. Внутри <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> ядро имеет размерность <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>26</mn><mo>−</mo><mn>3</mn><mo>=</mo><mn>23</mn></mrow><annotation encoding="application/x-tex">26-3=23</annotation></semantics></math>. При этом все 27 вершин остаются различимыми. Потеря направлений касается непрерывных комбинаций вершин.</p>
+<p>Особая вершина <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>C</mi></msub><annotation encoding="application/x-tex">v_C</annotation></semantics></math> и барицентр симплекса дают один и тот же центр. Отсюда следует важное различие. Проекция выделяет вершину с нулевой меткой, хотя до выбора проекции все вершины были равноправны. Конструкция доказывает существование Выворота на уровне координат. Физический выбор этой проекции и топология глобальной склейки остаются открытыми.</p>
+<h3 id="что-становится-со-связями">Что становится со связями</h3>
+<p>По манхэттенскому расстоянию между образами 351 пара распределяется так.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Расстояние</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+<th style="text-align: right;">6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Пары</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+<p>Ровно 54 пары имеют минимальное ненулевое евклидово расстояние. Оставив их, получаем открытый кубический граф. Тем самым отделены две операции — проекция самих вершин и выбор локальных каналов. У исходного двойного тетраэдра «Матрицы 3.0» 50 связей. Все дальнейшие формулы используют граф с 54 связями.</p>
+<h2 id="теорема-о-центральном-отклике">3. Теорема о центральном отклике</h2>
+<p>Пусть <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> — комбинаторный лапласиан открытой ячейки. Для функции <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> на его спектре выполняется точное тождество</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mo stretchy="false" form="prefix">⟨</mo><msub><mi>e</mi><mi>C</mi></msub><mo>,</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>e</mi><mi>C</mi></msub><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>6</mn><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>12</mn><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>8</mn><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>9</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>27</mn></mfrac><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
+\boxed{\langle e_C,f(L)e_C\rangle=
+\frac{f(0)+6f(3)+12f(6)+8f(9)}{27}.}
+</annotation></semantics></math></p>
+<p><strong>Доказательство через моды.</strong> На трёхузловой цепочке собственные векторы <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1,1)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1,0,1)</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,-2,1)</annotation></semantics></math> отвечают значениям 0, 1 и 3. Квадраты центральных компонент после нормировки равны <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3,0,2/3</annotation></semantics></math>. В кубе три цепочки независимы, их веса умножаются, а собственные значения складываются. Раскрытие <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>2</mn><msup><mi>z</mi><mn>3</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mi>/</mi><mn>27</mn></mrow><annotation encoding="application/x-tex">(1+2z^3)^3/27</annotation></semantics></math> даёт формулу.</p>
+<p><strong>Доказательство через оболочки.</strong> Номер оболочки <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><msup><mi>z</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">r=x^2+y^2+z^2</annotation></semantics></math> равен числу ненулевых координат. Узел имеет <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> соседей на шаг ближе к центру и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>−</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2(3-r)</annotation></semantics></math> на шаг дальше. Поле, постоянное на каждой оболочке, остаётся таким при действии <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>. В базисе значений на оболочках оператор имеет вид</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>6</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>6</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>5</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>2</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mn>3</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>3</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+M=\begin{pmatrix}
+6&amp;-6&amp;0&amp;0\\
+-1&amp;5&amp;-4&amp;0\\
+0&amp;-2&amp;4&amp;-2\\
+0&amp;0&amp;-3&amp;3
+\end{pmatrix}.
+</annotation></semantics></math></p>
+<p>Его характеристический полином равен <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>9</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">t(t-3)(t-6)(t-9)</annotation></semantics></math>. Первые четыре центральных момента <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>M</mi><mi>k</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>00</mn></msub><annotation encoding="application/x-tex">(M^k)_{00}</annotation></semantics></math> равны <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>42</mn><mo>,</mo><mn>318</mn></mrow><annotation encoding="application/x-tex">1,6,42,318</annotation></semantics></math> для <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k=0,1,2,3</annotation></semantics></math> соответственно. Подстановка в четыре уравнения <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>λ</mi></msub><msub><mi>w</mi><mi>λ</mi></msub><msup><mi>λ</mi><mi>k</mi></msup><mo>=</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>M</mi><mi>k</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>00</mn></msub></mrow><annotation encoding="application/x-tex">\sum_\lambda w_\lambda\lambda^k=(M^k)_{00}</annotation></semantics></math> единственным образом определяет веса из формулы.</p>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Оболочка <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></th>
+<th>Узлы</th>
+<th style="text-align: right;">Число узлов</th>
+<th style="text-align: right;">Уровень <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">3r</annotation></semantics></math></th>
+<th style="text-align: right;">Вес центра</th>
+<th style="text-align: right;">Полная кратность уровня</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td>Центр</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1/27</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td>Порты</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2/9</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td>Рёберные узлы</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4/9</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td>Углы</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">8/27</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>Почему числа совпали? Для оболочки выбираем <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> координат и один из двух знаков для каждой. Для спектрального веса выбираем <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> вкладов собственной моды 3, каждый с относительным весом 2. Оба счёта дают <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>3</mn><mi>r</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mn>2</mn><mi>r</mi></msup></mrow><annotation encoding="application/x-tex">\binom3r2^r</annotation></semantics></math>. Равенство весов не означает, что каждая мода локализована только на одной оболочке.</p>
+<p>В частности, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">2/9</annotation></semantics></math> возникает как доля нормы центрального импульса в подпространстве <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\lambda=3</annotation></semantics></math>. Здесь нет выбранного порта или параметра подгонки. В прежнем ядре «Матрицы 3.0» та же дробь была квадратом зазора другого оператора. Переход к физическому углу потребовал бы отдельного закона.</p>
+<h3 id="две-разные-невидимости">Две разные невидимости</h3>
+<p>Пусть неизвестное поле <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> читается последовательностью <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>k</mi></msub><mo>=</mo><msubsup><mi>e</mi><mi>C</mi><mi>𝖳</mi></msubsup><msup><mi>L</mi><mi>k</mi></msup><mi>s</mi></mrow><annotation encoding="application/x-tex">m_k=e_C^\mathsf T L^k s</annotation></semantics></math>. Векторы <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>C</mi></msub><mo>,</mo><mi>L</mi><msub><mi>e</mi><mi>C</mi></msub><mo>,</mo><msup><mi>L</mi><mn>2</mn></msup><msub><mi>e</mi><mi>C</mi></msub><mo>,</mo><msup><mi>L</mi><mn>3</mn></msup><msub><mi>e</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">e_C,Le_C,L^2e_C,L^3e_C</annotation></semantics></math> линейно независимы, поскольку каждый следующий впервые достигает новой оболочки. Все они постоянны на оболочках. Значит, четыре измерения восстанавливают четыре суммы по оболочкам. Поля с нулевой суммой на каждой оболочке невидимы при любом <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>. Их размерность <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>27</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>23</mn></mrow><annotation encoding="application/x-tex">27-4=23</annotation></semantics></math>.</p>
+<p>Совпадение с числом 23 в разделе 2 можно разобрать точно. Внутри <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> есть два ортогональных трёхмерных пространства. Первое натянуто на координаты <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">x,y,z</annotation></semantics></math>, второе состоит из полей, постоянных на оболочках и имеющих нулевую общую сумму. Первое нечётно при инверсии, второе чётно. Оба содержатся в <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>, поэтому общее ядро двух способов чтения имеет размерность <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>26</mn><mo>−</mo><mn>3</mn><mo>−</mo><mn>3</mn><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">26-3-3=20</annotation></semantics></math>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Поле</th>
+<th>Чтение <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">Ts</annotation></semantics></math></th>
+<th>Центральные моменты</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">s(x,y,z)=x</annotation></semantics></math></td>
+<td>Ненулевое</td>
+<td>Все нулевые</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><msub><mi>e</mi><mi>C</mi></msub><mo>−</mo><mn>𝟏</mn><mi>/</mi><mn>27</mn></mrow><annotation encoding="application/x-tex">s=e_C-\mathbf1/27</annotation></semantics></math></td>
+<td>Нулевое</td>
+<td>Уже <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mn>0</mn></msub><mo>=</mo><mn>26</mn><mi>/</mi><mn>27</mn></mrow><annotation encoding="application/x-tex">m_0=26/27</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">s(x,y,z)=xy</annotation></semantics></math></td>
+<td>Нулевое</td>
+<td>Все нулевые</td>
+</tr>
+</tbody>
+</table>
+<p>Центр различает оболочки, а проекция различает направления. Их совместная работа восстанавливает больше, чем каждый канал порознь. Для измерения троичного поля дополнительный датчик на оси может различить два противоположных направления, которые центр теряет.</p>
+<h2 id="контрольный-опыт-с-297-дополнительными-связями">4. Контрольный опыт с 297 дополнительными связями</h2>
+<p>Пусть все ближайшие связи имеют вес 1, а каждая из остальных 297 пар — один и тот же вес <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> от 0 до 1. Тогда</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>h</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>L</mi><mo>+</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>27</mn><mi>I</mi><mo>−</mo><mn>𝟏</mn><msup><mn>𝟏</mn><mi>𝖳</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L_h=(1-h)L+h(27I-\mathbf1\mathbf1^\mathsf T).
+</annotation></semantics></math></p>
+<p>Постоянная мода остаётся нулевой, а каждый ненулевой уровень переходит в <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>λ</mi><mo>+</mo><mn>27</mn><mi>h</mi></mrow><annotation encoding="application/x-tex">(1-h)\lambda+27h</annotation></semantics></math>. Собственные векторы можно оставить прежними. Из этого получается эксперимент, который различает равномерную дальнюю связь и простую смену единицы времени.</p>
+<table>
+<colgroup>
+<col style="width: 36%" />
+<col style="width: 27%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math></th>
+<th>Уровни, различимые из центра</th>
+<th style="text-align: right;">Отношение наибольшего к наименьшему положительному видимому уровню</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td>0, 3, 6, 9</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0,1</td>
+<td>0 · 5,4 · 8,1 · 10,8</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td>0, 27</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>При <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h=1</annotation></semantics></math> все ненулевые уровни сливаются. Центральный датчик различает две комбинации вместо четырёх. <strong>Максимальная связность в этом опыте снижает различимость состояний.</strong> Это следствие равенства всех весов. Для неодинаковых дальних связей нужен новый расчёт. В таблице приведены уровни лапласиана, поэтому при волновом измерении нужно использовать квадраты частот с вычтенным локальным вкладом.</p>
+<h2 id="взаимная-связь-поля-и-плеромы">5. Взаимная связь поля и Плеромы</h2>
+<p>В README отклик <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">q(t)</annotation></semantics></math> подавался извне. Здесь проверим минимальное расширение, в котором он сам меняется под влиянием центра. Пусть <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><msup><mi>u</mi><mi>𝖳</mi></msup><mi>B</mi><mi>Φ</mi></mrow><annotation encoding="application/x-tex">q=u^\mathsf T B\Phi</annotation></semantics></math> — одна выбранная видимая компонента при единичном <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>. Общее среднее <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> из раздела 1 остаётся скрытым. Для него этот опыт никакого механизма связи не вводит.</p>
+<p>В безразмерных единицах <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><msub><mi>c</mi><mn>0</mn></msub><mo>=</mo><mi>μ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a=c_0=\mu=1</annotation></semantics></math> зададим</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℒ</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mover><mi>ψ</mi><mo accent="true">̇</mo></mover><mi>i</mi><mn>2</mn></msubsup><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><munder><mo>∑</mo><mrow><mo stretchy="false" form="prefix">{</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">}</mo><mo>∈</mo><mi>E</mi></mrow></munder><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ψ</mi><mi>i</mi></msub><mo>−</mo><msub><mi>ψ</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>ψ</mi><mi>i</mi><mn>2</mn></msubsup><msup><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>ψ</mi><mi>i</mi><mn>2</mn></msubsup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mover><mi>q</mi><mo accent="true">̇</mo></mover><mn>2</mn></msup><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>Ω</mi><mn>2</mn></msup><msup><mi>q</mi><mn>2</mn></msup><mo>−</mo><mi>g</mi><mi>q</mi><msub><mi>ψ</mi><mi>C</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathcal L=\frac12\sum_i\dot\psi_i^2
+-\frac12\sum_{\{i,j\}\in E}(\psi_i-\psi_j)^2
+-\frac12\sum_i\psi_i^2(\psi_i^2-1)^2
++\frac12\dot q^2-\frac12\Omega^2q^2-gq\psi_C.
+</annotation></semantics></math></p>
+<p>Отсюда следуют уравнения</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>ψ</mi><mo accent="true">̈</mo></mover><mi>i</mi></msub><mo>=</mo><mi>−</mi><msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mi>ψ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>i</mi></msub><mo>−</mo><msub><mi>ψ</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>ψ</mi><mi>i</mi><mn>2</mn></msubsup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><msubsup><mi>ψ</mi><mi>i</mi><mn>2</mn></msubsup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>g</mi><mi>q</mi><msub><mi>δ</mi><mrow><mi>i</mi><mi>C</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><mover><mi>q</mi><mo accent="true">̈</mo></mover><mo>=</mo><mi>−</mi><msup><mi>Ω</mi><mn>2</mn></msup><mi>q</mi><mo>−</mo><mi>g</mi><msub><mi>ψ</mi><mi>C</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\ddot\psi_i=-(L\psi)_i-\psi_i(\psi_i^2-1)(3\psi_i^2-1)-gq\delta_{iC},
+\qquad \ddot q=-\Omega^2q-g\psi_C.
+</annotation></semantics></math></p>
+<p>Полная энергия равна сумме кинетических энергий, энергии рёбер, локальных потенциалов, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Ω</mi><mn>2</mn></msup><msup><mi>q</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\Omega^2 q^2/2</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>q</mi><msub><mi>ψ</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">gq\psi_C</annotation></semantics></math>. При дифференцировании вклад связи <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mover><mi>q</mi><mo accent="true">̇</mo></mover><msub><mi>ψ</mi><mi>C</mi></msub><mo>+</mo><mi>q</mi><msub><mover><mi>ψ</mi><mo accent="true">̇</mo></mover><mi>C</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(\dot q\psi_C+q\dot\psi_C)</annotation></semantics></math> точно компенсируется уравнениями движения. В непрерывном времени энергия сохраняется. Квадратичная часть около нуля положительна при <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>g</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>&lt;</mo><mi>Ω</mi></mrow><annotation encoding="application/x-tex">|g|&lt;\Omega</annotation></semantics></math>, поскольку <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ψ</mi><mi>C</mi><mn>2</mn></msubsup><mo>+</mo><mn>2</mn><mi>g</mi><mi>q</mi><msub><mi>ψ</mi><mi>C</mi></msub><mo>+</mo><msup><mi>Ω</mi><mn>2</mn></msup><msup><mi>q</mi><mn>2</mn></msup><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ψ</mi><mi>C</mi></msub><mo>+</mo><mi>g</mi><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>Ω</mi><mn>2</mn></msup><mo>−</mo><msup><mi>g</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>q</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\psi_C^2+2gq\psi_C+\Omega^2q^2=(\psi_C+gq)^2+(\Omega^2-g^2)q^2</annotation></semantics></math>. Это достаточное условие локальной устойчивости.</p>
+<h3 id="первый-сигнал">Первый сигнал</h3>
+<p>Положим все амплитуды ячейки и все скорости равными нулю. Выберем <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Ω</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\Omega=2</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">g=0{,}2</annotation></semantics></math> и сравним <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mi>+</mi><mn>0</mn><mo>,</mo><mn>5</mn><mo>,</mo><mi>−</mi><mn>0</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">q(0)=0,+0{,}5,-0{,}5</annotation></semantics></math>. На первом снимке ячейки три подготовки тождественны. Ускорение центра различается сразу.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>ψ</mi><mo accent="true">̈</mo></mover><mi>C</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mi>g</mi><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>ψ</mi><mi>C</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>g</mi><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>t</mi><mn>4</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\ddot\psi_C(0)=-gq(0),\qquad
+\psi_C(t)=-\frac12gq(0)t^2+O(t^4).
+</annotation></semantics></math></p>
+<p>В контроле без возбуждения ячейка остаётся в покое. Для противоположных запусков траектории взаимно обращены по знаку. Интегрирование методом скоростного Верле до <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">t=8</annotation></semantics></math> для положительного запуска дало следующие результаты.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Шаг</th>
+<th style="text-align: right;">Значение центра при <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">t=8</annotation></semantics></math></th>
+<th style="text-align: right;">Максимум модуля центра на сетке</th>
+<th style="text-align: right;">Максимальное относительное отклонение энергии</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0,0100</td>
+<td style="text-align: right;">0,0246888132</td>
+<td style="text-align: right;">0,039653590</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>,</mo><mn>9942</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">9{,}9942\cdot10^{-5}</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0,0050</td>
+<td style="text-align: right;">0,0246865362</td>
+<td style="text-align: right;">0,039654106</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>4986</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2{,}4986\cdot10^{-5}</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0,0025</td>
+<td style="text-align: right;">0,0246859667</td>
+<td style="text-align: right;">0,039654234</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>,</mo><mn>2466</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup></mrow><annotation encoding="application/x-tex">6{,}2466\cdot10^{-6}</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>При уменьшении шага вдвое максимальное отклонение энергии уменьшается примерно в четыре раза. Это численная проверка конкретной траектории. Двусторонняя связь введена в лагранжиан явно. Опыт показывает её следствие и не доказывает физическую нелокальность.</p>
+<p><strong>Граница результата.</strong> Если две подготовки отличаются только общим сдвигом четырёх амплитуд, то <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>Φ</mi></mrow><annotation encoding="application/x-tex">B\Phi</annotation></semantics></math> одинаково. При одинаковых скоростях эта модель не различит их и позже. Следующий содержательный вопрос — существует ли закон, переводящий скрытый общий компонент в наблюдаемую разность без произвольного выделения одного из четырёх каналов.</p>
+<h2 id="воспроизведение">6. Воспроизведение</h2>
+<p>Распакуйте архив и выполните в папке с файлами</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> verify_kscsl.py</span></code></pre></div>
+<p>Достаточно Python 3.10 или новее. Используется стандартная библиотека. Скрипт не загружает данные, не записывает файлы и не зависит от генератора случайных чисел. Последняя строка успешной проверки — <strong>K-SCSL 01 PASS</strong>. Образец вывода приведён в <a href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/research/results-01.txt">results-01.txt</a>.</p>
+<p><a href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/research/verify_kscsl.py">Исходный код</a> проверяет проекторы размерностей от 3 до 26, полный четырёхзначный регистр, все 351 пару, 27 собственных векторов, центральные моменты, ранги двух способов чтения, три варианта дальних связей и сходимость полевого опыта. Счёт, линейная алгебра и спектральные веса проверяются целыми числами и рациональными дробями. Нелинейная динамика интегрируется с плавающей точкой. Троичность здесь определяет адреса и минимумы потенциала. Это независимая математическая проверка, без эмуляции троичного процессора.</p>
+</main>
+<footer><a href="https://orcid.org/0009-0008-8133-6169">© Кретов Валентин Александрович · ORCID</a> · <a href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/research/K-SCSL-01.md">GitHub</a> · <a href="sitemap.xml">Sitemap</a></footer></body></html>

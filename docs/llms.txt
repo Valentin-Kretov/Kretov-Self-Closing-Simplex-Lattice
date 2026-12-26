@@ -1,0 +1,12 @@
+# Kretov Self-Closing Simplex Lattice (K-SCSL)
+
+> Valentin Alexandrovich Kretov · https://orcid.org/0009-0008-8133-6169 · Kretov Matrix 3.0 is the local core of K-SCSL.
+
+## Research
+
+- [Самозамкнутая симплексная решётка Кретова · K-SCSL](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/): Как Матрица Кретова 3.0 связывает 26 узлов и центр с башней симплексов. Программа Валентина Кретова, препринт и вычислительные эксперименты.
+- [Kretov Self-Closing Simplex Lattice (K-SCSL)](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/en.html): Valentin Kretov on the 27-node Kretov Matrix 3.0, graph spectra, hidden two-cycles and reproducible experiments in ternary dynamics.
+- [От полярного нуля к диафрагме восприятия · K-SCSL](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/foundations.html): Валентин Кретов о четырёх потоках, различимости состояний и роли наблюдателя в геометрии K-SCSL.
+- [Что видит центр? Спектр Матрицы Кретова · K-SCSL 01](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/center.html): Какие моды доступны центру ячейки из 27 узлов? Спектральные веса, симметрии и расчёт отклика на двух графах.
+- [Ноль на границе и движение внутри · K-SCSL 02](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/cycles.html): Троичная динамика двух ячеек. Как 27 равновесий и 351 двухтактный цикл дают нулевой сигнал на общих портах.
+- [Исследования и вычислительные проверки K-SCSL](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/research.html): Препринт, статьи, таблицы состояний и циклов, исходный код Python и результаты проверок модели Кретова.

@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ноль на границе и движение внутри · K-SCSL 02</title><meta name="description" content="Троичная динамика двух ячеек. Как 27 равновесий и 351 двухтактный цикл дают нулевой сигнал на общих портах."><meta name="author" content="Valentin Alexandrovich Kretov">
+<link rel="canonical" href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/cycles.html"><link rel="stylesheet" href="style.css">
+<meta property="og:title" content="Ноль на границе и движение внутри · K-SCSL 02"><meta property="og:type" content="article"><meta property="og:url" content="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/cycles.html"><meta property="og:description" content="Троичная динамика двух ячеек. Как 27 равновесий и 351 двухтактный цикл дают нулевой сигнал на общих портах.">
+<meta name="citation_title" content="Ноль на границе и движение внутри · K-SCSL 02"><meta name="citation_author" content="Kretov, Valentin Alexandrovich"><meta name="citation_publication_date" content="2026/12/26"><meta name="citation_language" content="ru">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "Ноль на границе и движение внутри · K-SCSL 02", "name": "Ноль на границе и движение внутри · K-SCSL 02", "url": "https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/cycles.html", "description": "Троичная динамика двух ячеек. Как 27 равновесий и 351 двухтактный цикл дают нулевой сигнал на общих портах.", "inLanguage": "ru", "author": {"@type": "Person", "@id": "https://orcid.org/0009-0008-8133-6169", "name": "Valentin Alexandrovich Kretov", "alternateName": "Кретов Валентин Александрович", "sameAs": ["https://github.com/Valentin-Kretov", "https://orcid.org/0009-0008-8133-6169"]}}</script></head>
+<body><nav><a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/">K-SCSL / RU</a><a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/en.html">English</a><a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/foundations.html">Истоки</a><a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/center.html">01 · Центр</a><a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/cycles.html">02 · Циклы</a><a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/research.html">Данные</a><a href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice">GitHub ↗</a></nav><main><h1 id="k-scsl-02.-ноль-на-границе-и-движение-внутри">K-SCSL · 02. Ноль на границе и движение внутри</h1>
+<p><strong>Самозамкнутая симплексная решётка Кретова</strong><br />
+Автор исходной концепции и «Матрицы Кретова 3.0» — <a href="https://orcid.org/0009-0008-8133-6169">Кретов Валентин Александрович</a><br />
+Математическое продолжение меморандума и K-SCSL · 01. Исследовательское приложение</p>
+<blockquote>
+<p>Две ячейки соприкасаются шестью портами. На каждом порту — ноль. Через такт снова ноль. Что можно сказать о движении внутри?</p>
+</blockquote>
+<p>Оказывается, даже сколь угодно долгая последовательность таких показаний совместима с <strong>351 различным двухтактным циклом</strong>. Если сохранить раздельные вклады двух сторон, всего двух последовательных наблюдений по три трита достаточно, чтобы восстановить и сам цикл, и его фазу. Это точный результат для определённого ниже сектора решётки K-SCSL.</p>
+<p>Здесь встречаются две линии программы Кретова. В первичных рассуждениях нулевой отклик выражает согласование противоположностей. В «Матрице 3.0» уже существуют операции, которые позволяют увидеть это согласование изнутри. Одна измеряет сумму, другая — направленную разность. Их применение к границе двух ячеек даёт динамическое содержание образу Выворота. <strong>Вершинам 26-симплекса соответствуют равновесия, а его рёбрам — циклы.</strong></p>
+<p><a href="#origin">Истоки</a> · <a href="#experiment">Опыт</a> · <a href="#fixed">27 равновесий</a> · <a href="#cycles">351 цикл</a> · <a href="#reading">Диафрагма</a> · <a href="#four">Плерома</a> · <a href="#run">Воспроизведение</a></p>
+<p><a id="origin"></a></p>
+<h2 id="какой-ноль-мы-исследуем">1. Какой ноль мы исследуем</h2>
+<p>В первичных рассуждениях последовательно меняется масштаб вопроса. Сначала различаются два вида покоя, затем четыре равных потока дают одно нулевое показание. Дальше возникает принципиальная оговорка автора. Даже самая богатая конечная конфигурация Плеромы остаётся способом описания Полноты. Отсюда следует метод обратной реконструкции. Зная, что видит локальный наблюдатель, нужно найти все внутренние структуры, совместимые с этим опытом.</p>
+<p>В корневой работе эта мысль выражена соотношением <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mo>=</mo><msub><mi>Ω</mi><mrow><mn>100</mn><mi>%</mi></mrow></msub><mo>⊖</mo><mover><mi>M</mi><mo accent="true">̂</mo></mover></mrow><annotation encoding="application/x-tex">\Phi=\Omega_{100\%}\ominus\widehat M</annotation></semantics></math>. Структурное ограничение выделяет проявленное. Здесь мы зададим конкретное ограничение — способ объединения вкладов на общем порту. Смысл <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mn>0</mn><mi>∞</mi></msub><annotation encoding="application/x-tex">0_\infty</annotation></semantics></math> остаётся онтологическим. Число совместимых состояний относится к конкретному прибору и выбранному классу полей.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Исходный вопрос</th>
+<th>Где он возникает</th>
+<th>Что проверяем здесь</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Могут ли равные противоположности хранить различие?</td>
+<td><a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/foundations.html">Истоки замысла</a>, разделы 1–3. Меморандум, §3</td>
+<td>Полный перечень равновесий с шестью нулевыми портами</td>
+</tr>
+<tr class="even">
+<td>Откуда берётся порядок событий, если граница покоится?</td>
+<td><a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/foundations.html">Истоки замысла</a>, раздел 5. Меморандум, §5</td>
+<td>Внутренние циклы и восстановление их фазы</td>
+</tr>
+<tr class="odd">
+<td>Что значит замкнуть вершины на локальные адреса?</td>
+<td>Меморандум, §4. K-SCSL · 01, §2</td>
+<td>Биекция через направление отклика и обратное построение поля</td>
+</tr>
+<tr class="even">
+<td>Как связаны четыре потока и пять вершин?</td>
+<td>Меморандум, §§2, 6–9, включая код</td>
+<td>Выбор грани пентатопа и точное чтение четырёх амплитуд</td>
+</tr>
+<tr class="odd">
+<td>Когда геометрическое число получает физический смысл?</td>
+<td>Меморандум, §§10–13 и дополнение к §11</td>
+<td>Указываем наблюдаемое, правило измерения и контрольные случаи</td>
+</tr>
+</tbody>
+</table>
+<p>Полностью нулевое поле в детерминированном автомате неподвижно. Об этом прямо сказано в §15 <a href="https://github.com/Valentin-Kretov/Kretov-Matrix-3.0/blob/25c5863794f69638cd845783c61d72fde296aca2/TERNARY_MANIFESTATION_DYNAMICS.md">Ternary Manifestation Dynamics</a>. Нулевая <em>граница</em> допускает гораздо больше возможностей. В предыдущем приложении для запуска движения задавалась дополнительная координата <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>. В этом опыте работают только триты и связи. Уже подготовленное движение сохраняется без внешнего источника.</p>
+<p><a id="experiment"></a></p>
+<h2 id="один-опыт-на-двух-графах">2. Один опыт на двух графах</h2>
+<p>Возьмём две различимые ячейки <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A,B</annotation></semantics></math>. Отождествим их центры и одноимённые шесть портов <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>. Получится <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><mn>27</mn><mo>−</mo><mn>7</mn><mo>=</mo><mn>47</mn></mrow><annotation encoding="application/x-tex">2\cdot27-7=47</annotation></semantics></math> узлов. Центр <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> закреплён в нуле. На остальных узлах синхронно действует правило из «Матрицы 3.0»</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mo>sgn</mo><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>∼</mo><mi>i</mi></mrow></munder><msub><mi>s</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mo>sgn</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+s_i(t+1)=-\operatorname{sgn}\!\left(\sum_{j\sim i}s_j(t)\right),
+\qquad \operatorname{sgn}(0)=0.
+</annotation></semantics></math></p>
+<p>Сначала складываются все вклады в точной сбалансированной троичной арифметике. Знак берётся один раз. В частности, сумма двух плюсов до чтения равна <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">+2</annotation></semantics></math>, то есть слову «+-». Число 2 здесь обозначает величину вклада, а состояние узла по-прежнему принимает только три значения.</p>
+<p><strong>Условие отбора.</strong> В каждой ячейке поле антиподально, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s(-p)=-s(p)</annotation></semantics></math>. Общие порты у двух ячеек имеют одинаковые метки. Разворот, меняющий это соглашение, должен быть описан отдельно. Нулевым швом назовём состояние, в котором все шесть общих портов равны нулю. Их нули не закреплены. Уравнение движения проверяется и на них.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Свойство</th>
+<th>Матрица 3.0 · граф 50</th>
+<th>K-SCSL · граф 54</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Соседство</td>
+<td>Инцидентность двух тетраэдров</td>
+<td>Манхэттенское расстояние 1 на открытом кубе</td>
+</tr>
+<tr class="even">
+<td>Соседи центра</td>
+<td>8 вершин и 6 портов</td>
+<td>6 портов</td>
+</tr>
+<tr class="odd">
+<td>Вклад одной стороны в порт при нулевом центре</td>
+<td>Два рёберных узла</td>
+<td>Четыре рёберных узла</td>
+</tr>
+<tr class="even">
+<td>Динамика</td>
+<td>Исходное правило с закреплённым центром</td>
+<td>Перенос того же правила на новое соседство</td>
+</tr>
+</tbody>
+</table>
+<p>Это отдельное дискретное исследование. Лапласиан, диффузионный шаг <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>−</mo><mi>L</mi><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">I-L/6</annotation></semantics></math> из рассуждений и нелинейное уравнение поля из препринта имеют другие законы времени.</p>
+<h3 id="проверка-исходного-опыта">Проверка исходного опыта</h3>
+<p>Для трёх представителей пар портов обозначим суммы частных вкладов через <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>A</mi></msub><mo>,</mo><msub><mi>h</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">h_A,h_B</annotation></semantics></math>. При общем центре нулевой шов неподвижен тогда и только тогда, когда частные узлы неподвижны и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>A</mi></msub><mo>+</mo><msub><mi>h</mi><mi>B</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h_A+h_B=0</annotation></semantics></math> покомпонентно. Введём два способа чтения</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mi>−</mi><mo>sgn</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>h</mi><mi>A</mi></msub><mo>+</mo><msub><mi>h</mi><mi>B</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>D</mi><mo>=</mo><mi>−</mi><mo>sgn</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>h</mi><mi>A</mi></msub><mo>−</mo><msub><mi>h</mi><mi>B</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+R=-\operatorname{sgn}(h_A+h_B),\qquad
+D=-\operatorname{sgn}(h_A-h_B).
+</annotation></semantics></math></p>
+<p>Вторая величина может быть вычислена пассивно. Если вместо этого записать её обратно в порт, последующая динамика изменится. Это различие окажется существенным.</p>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 36%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Результат полного перебора в антиподальном секторе</th>
+<th style="text-align: right;">Граф 50</th>
+<th style="text-align: right;">Граф 54</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Неподвижные состояния одной свободной по портам ячейки</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">75</td>
+</tr>
+<tr class="even">
+<td>Неподвижные состояния соединённой пары</td>
+<td style="text-align: right;">837</td>
+<td style="text-align: right;">557</td>
+</tr>
+<tr class="odd">
+<td>После разделения не меняется ни одна сторона</td>
+<td style="text-align: right;">227</td>
+<td style="text-align: right;">243</td>
+</tr>
+<tr class="even">
+<td>Меняется одна сторона</td>
+<td style="text-align: right;">472</td>
+<td style="text-align: right;">192</td>
+</tr>
+<tr class="odd">
+<td>Меняются обе стороны</td>
+<td style="text-align: right;">138</td>
+<td style="text-align: right;">122</td>
+</tr>
+<tr class="even">
+<td>Хотя бы один нейтральный порт имеет ненулевые встречные вклады</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">74</td>
+</tr>
+<tr class="odd">
+<td><strong>Все шесть портов нулевые</strong></td>
+<td style="text-align: right;"><strong>27</strong></td>
+<td style="text-align: right;"><strong>27</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Последние две строки могут пересекаться. В первой достаточно одной компенсации. Во второй все порты обязаны показывать ноль, даже когда и сами вклады нулевые.</p>
+<p>В исходном примере «Матрицы 3.0» слова рёбер положительного тетраэдра в порядке <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi><mo>,</mo><mi>a</mi><mi>c</mi><mo>,</mo><mi>a</mi><mi>d</mi><mo>,</mo><mi>b</mi><mi>c</mi><mo>,</mo><mi>b</mi><mi>d</mi><mo>,</mo><mi>c</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">ab,ac,ad,bc,bd,cd</annotation></semantics></math> равны «--00++» и «++00--». Вклады сторон равны <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,2,0)</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo>,</mo><mi>−</mi><mn>2</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-2,-2,0)</annotation></semantics></math>. Это компенсация <strong>двух ячеек в одном и том же порту</strong>. Отдельно действует антиподальность, обращающая знак при переходе к противоположному порту.</p>
+<p><a id="fixed"></a></p>
+<h2 id="как-нулевой-шов-воспроизводит-всю-троичную-ячейку">3. Как нулевой шов воспроизводит всю троичную ячейку</h2>
+<h3 id="теорема-1.-равновесия-графа-54">Теорема 1. Равновесия графа 54</h3>
+<p>Пусть <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> пробегает все 27 троичных троек. Для адреса <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> обозначим через <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(p)</annotation></semantics></math> число ненулевых координат. На стороне <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> положим</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>y</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>0</mn><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mi>−</mi><mo>sgn</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>⋅</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mo>sgn</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo>⋅</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>3</mn><mi>.</mi></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">
+S_y(p)=
+\begin{cases}
+0,&amp;r(p)=0,1,\\
+-\operatorname{sgn}(p\cdot y),&amp;r(p)=2,\\
+\operatorname{sgn}(p\cdot y),&amp;r(p)=3.
+\end{cases}
+</annotation></semantics></math></p>
+<p>На стороне <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> возьмём <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>S</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">-S_y</annotation></semantics></math>. Тогда пары <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>y</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>S</mi><mi>y</mi></msub><mo>,</mo><mi>−</mi><msub><mi>S</mi><mi>y</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F_y=(S_y,-S_y)</annotation></semantics></math> составляют <strong>все</strong> антиподальные равновесия с нулевым швом. Причём <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">D=y</annotation></semantics></math>.</p>
+<p>Иными словами, по наблюдаемой тройке можно восстановить каждый из 47 узлов, хотя на общей границе эта тройка изначально не видна.</p>
+<h3 id="доказательство-полноты">Доказательство полноты</h3>
+<p>Выберем четыре угла первого тетраэдра</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>p</mi><mn>2</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>p</mi><mn>3</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>p</mi><mn>4</mn></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+p_1=(1,1,1),\quad p_2=(1,-1,-1),\quad
+p_3=(-1,1,-1),\quad p_4=(-1,-1,1).
+</annotation></semantics></math></p>
+<p>Их значения обозначим через <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>i</mi></msub><annotation encoding="application/x-tex">v_i</annotation></semantics></math>. Противоположные углы уже определены. Середина ребра между <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>i</mi></msub><annotation encoding="application/x-tex">p_i</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>p</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">-p_j</annotation></semantics></math>, где <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>≠</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i\ne j</annotation></semantics></math>, имеет ещё двух соседей — нулевые порты. Поэтому её значение обязано быть <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mo>sgn</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>v</mi><mi>i</mi></msub><mo>−</mo><msub><mi>v</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">-\operatorname{sgn}(v_i-v_j)</annotation></semantics></math>. Для углов остаётся ровно четыре уравнения</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub><mo>=</mo><mo>sgn</mo><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></munder><mo>sgn</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>v</mi><mi>i</mi></msub><mo>−</mo><msub><mi>v</mi><mi>j</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+v_i=\operatorname{sgn}\left(\sum_{j\ne i}\operatorname{sgn}(v_i-v_j)\right).
+</annotation></semantics></math></p>
+<p>Плюс сохраняется, если существует хотя бы одно меньшее значение. Минус сохраняется при наличии большего. Ноль требует одинакового количества плюсов и минусов. Отсюда исчерпывающая классификация.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 30%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Четыре трита с точностью до перестановки и общей инверсии</th>
+<th style="text-align: right;">Число слов</th>
+<th>Представитель <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math></th>
+<th>Вклад <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>A</mi></msub><annotation encoding="application/x-tex">h_A</annotation></semantics></math> для представителя</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0,0,0,0</annotation></semantics></math></td>
+<td style="text-align: right;">1</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0,0)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0,0)</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mo>,</mo><mi>+</mi><mo>,</mo><mi>−</mi><mo>,</mo><mi>−</mi></mrow><annotation encoding="application/x-tex">+,+,-,-</annotation></semantics></math></td>
+<td style="text-align: right;">6</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0,0)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>4</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-4,0,0)</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mi>−</mi></mrow><annotation encoding="application/x-tex">+,0,0,-</annotation></semantics></math></td>
+<td style="text-align: right;">12</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1,0)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>3</mn><mo>,</mo><mi>−</mi><mn>3</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-3,-3,0)</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mo>,</mo><mi>−</mi><mo>,</mo><mi>−</mi><mo>,</mo><mi>−</mi></mrow><annotation encoding="application/x-tex">+,-,-,-</annotation></semantics></math> и обратный знак</td>
+<td style="text-align: right;">8</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1,1)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo>,</mo><mi>−</mi><mn>2</mn><mo>,</mo><mi>−</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-2,-2,-2)</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>Подстановка четырёх представителей в правило для середин рёбер даёт <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>S</mi><mi>y</mi></msub><annotation encoding="application/x-tex">S_y</annotation></semantics></math>. Перестановки осей и отражения куба переносят проверку на все остальные направления. Для <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k=r(y)&gt;0</annotation></semantics></math> сумма четырёх рёберных вкладов в положительный порт оси <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> равна</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi>A</mi><mo>,</mo><mi>i</mi></mrow></msub><mo>=</mo><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>y</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+h_{A,i}=-(5-k)y_i.
+</annotation></semantics></math></p>
+<p>Действительно, при <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y_i=1</annotation></semantics></math> две пары соседей дают по <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math>, если соответствующая поперечная координата нулевая, и по <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>, если она ненулевая. При <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y_i=0</annotation></semantics></math> всё сокращается. При <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">y_i=-1</annotation></semantics></math> знак обращается. Поэтому множество входов из 27 слов не содержит повторов. Единственная сторона, способная уравновесить <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>A</mi></msub><annotation encoding="application/x-tex">h_A</annotation></semantics></math>, имеет метку <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">-y</annotation></semantics></math>. Теорема доказана.</p>
+<h3 id="что-меняется-при-переходе-от-графа-50">Что меняется при переходе от графа 50</h3>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Ненулевых компонент в <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math></th>
+<th style="text-align: right;">Граф 50</th>
+<th style="text-align: right;">Граф 54</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8</td>
+</tr>
+</tbody>
+</table>
+<p>Для графа 50 при нулевых портах каждая сторона допускает три однородных по тетраэдру решения с нулевым входом. Их независимые сочетания дают девять пар. Прочие 18 равновесий различимы по направлению. Получается 19 разных показаний. Граф 54 разделяет все 27. Равенство общего числа не устанавливает канонического соответствия отдельных восьми состояний между графами.</p>
+<p><strong>Контроль.</strong> Если убрать условие антиподальности, но сохранить центр, все шесть нулевых портов и уравнения равновесия, перебор <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>3</mn><mn>8</mn></msup><annotation encoding="application/x-tex">3^8</annotation></semantics></math> угловых слов на каждой стороне даёт 2 605 соединённых равновесий для графа 50 и 1 085 для графа 54. Число 27 зависит от взаимной полярности, которой в исходной аксиоматике отведена отдельная роль.</p>
+<p><a id="cycles"></a></p>
+<h2 id="динамическая-реализация-выворота">4. Динамическая реализация Выворота</h2>
+<h3 id="теорема-2.-скрытый-сектор-состоит-из-729-состояний">Теорема 2. Скрытый сектор состоит из 729 состояний</h3>
+<p>После исключения закреплённого центра каждый граф двудолен. Обозначим через <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math> все рёберные узлы обеих сторон, через <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> — все углы и общие порты. Шаг автомата имеет вид</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>e</mi><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+T(e,v)=(f(v),g(e)).
+</annotation></semantics></math></p>
+<p>Пусть <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>y</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>e</mi><mi>y</mi></msub><mo>,</mo><msub><mi>v</mi><mi>y</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F_y=(e_y,v_y)</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>z</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>e</mi><mi>z</mi></msub><mo>,</mo><msub><mi>v</mi><mi>z</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F_z=(e_z,v_z)</annotation></semantics></math> — два равновесия графа 54 из теоремы 1. Составим состояние из рёбер первого и оставшихся узлов второго. Получим</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi>y</mi><mi>z</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>e</mi><mi>y</mi></msub><mo>,</mo><msub><mi>v</mi><mi>z</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>T</mi><msub><mi>M</mi><mrow><mi>y</mi><mi>z</mi></mrow></msub><mo>=</mo><msub><mi>M</mi><mrow><mi>z</mi><mi>y</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>T</mi><mn>2</mn></msup><msub><mi>M</mi><mrow><mi>y</mi><mi>z</mi></mrow></msub><mo>=</mo><msub><mi>M</mi><mrow><mi>y</mi><mi>z</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+M_{yz}=(e_y,v_z),\qquad
+T M_{yz}=M_{zy},\qquad T^2M_{yz}=M_{yz}.
+</annotation></semantics></math></p>
+<p>Когда <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">y=z</annotation></semantics></math>, имеем равновесие. Когда <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>≠</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">y\ne z</annotation></semantics></math>, обе фазы различны. Иначе совпали бы обе половины исходных равновесий. Во всех случаях граница нулевая на каждом такте.</p>
+<p><strong>Почему других циклов нет.</strong> Для симметричной матрицы смежности <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> незакреплённых узлов рассмотрим функцию двух снимков</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><msup><mi>a</mi><mi>𝖳</mi></msup><mi>A</mi><mi>b</mi><mi>+</mi><mo stretchy="false" form="postfix">∥</mo><mi>a</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>+</mi><mo stretchy="false" form="postfix">∥</mo><mi>b</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+J(a,b)=2a^\mathsf TAb+\|a\|^2+\|b\|^2.
+</annotation></semantics></math></p>
+<p>При фиксированном <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> единственный минимум по тритам <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> достигается в <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>T</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a=T(b)</annotation></semantics></math>, поскольку локально минимизируется <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>h</mi><mi>t</mi><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2ht+t^2</annotation></semantics></math> при целом <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>. Поэтому <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math> для соседних снимков строго убывает, пока очередной снимок не повторит предпредыдущий. Множество состояний конечно. Остаются только периоды один и два.</p>
+<p>Обратно, скрестив половины двух фаз произвольного двухтактного цикла, получаем два равновесия. Если в обеих фазах шов был нулевым, он нулевой и в этих равновесиях. Это принцип из <a href="https://github.com/Valentin-Kretov/Kretov-Matrix-3.0/blob/25c5863794f69638cd845783c61d72fde296aca2/Pairwise_Balance.md">Pairwise Balance</a>, применённый к выделенному сектору двух соединённых ячеек.</p>
+<p>Итак, точное число <strong>рекуррентных</strong> состояний с постоянно нулевыми портами равно</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>27</mn><mo>+</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mn>27</mn><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>27</mn><mo>+</mo><mn>2</mn><mo>⋅</mo><mn>351</mn><mo>=</mo><mn>729</mn><mo>=</mo><msup><mn>3</mn><mn>6</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+27+2\binom{27}{2}=27+2\cdot351=729=3^6.
+</annotation></semantics></math></p>
+<p>Сюда не включены возможные переходные состояния до первого повтора.</p>
+<h3 id="что-получает-симплекс">Что получает симплекс</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Объект</th>
+<th>Реализация в автомате</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Вершина <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math></td>
+<td>Неподвижное состояние <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>y</mi></msub><annotation encoding="application/x-tex">F_y</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>Ребро <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{y,z\}</annotation></semantics></math></td>
+<td>Двухтактный цикл из <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mrow><mi>y</mi><mi>z</mi></mrow></msub><annotation encoding="application/x-tex">M_{yz}</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mrow><mi>z</mi><mi>y</mi></mrow></msub><annotation encoding="application/x-tex">M_{zy}</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>Выбор порядка концов ребра</td>
+<td>Выбор текущей фазы</td>
+</tr>
+<tr class="even">
+<td>Обращение порядка</td>
+<td>Один автономный такт</td>
+</tr>
+<tr class="odd">
+<td>Возврат</td>
+<td>Два такта без записи извне</td>
+</tr>
+</tbody>
+</table>
+<p>В K-SCSL · 01 вершинам присваивались адреса по соглашению. Теперь на графе 54 адрес диктует разностное показание. Чтобы получить именно <strong>правильный</strong> симплекс, достаточно ввести стандартное вложение <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>y</mi></msub><mo>=</mo><msubsup><mi>e</mi><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>27</mn><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><mo>−</mo><mn>𝟏</mn><mi>/</mi><mn>27</mn></mrow><annotation encoding="application/x-tex">u_y=e^{(27)}_y-\mathbf1/27</annotation></semantics></math> в гиперплоскость нулевой суммы. Тогда все его рёбра имеют длину <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>2</mn></msqrt><annotation encoding="application/x-tex">\sqrt2</annotation></semantics></math>. Матрица из столбцов <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>/</mi><msqrt><mn>18</mn></msqrt></mrow><annotation encoding="application/x-tex">y/\sqrt{18}</annotation></semantics></math> проецирует эти вершины в <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>/</mi><msqrt><mn>18</mn></msqrt></mrow><annotation encoding="application/x-tex">y/\sqrt{18}</annotation></semantics></math>.</p>
+<p>Если после проекции выбрать ближайшие пары, получим ровно исходный граф 54, с которого началось построение. Здесь есть замыкание на уровне размеченного графа. Схема воспроизводит исходное соседство при заданном правиле отбора. Она ещё не задаёт склейку многомерного тора. Смежность двух равновесий здесь означает существование соответствующего смешанного цикла. Автомат не перескакивает между самими неподвижными состояниями.</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Манхэттенское расстояние между показаниями двух фаз</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+<th style="text-align: right;">6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Число циклов</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+<p>Таким образом, все 297 пар за пределами ближайшего соседства получили конкретное представление как циклы. Для этого не понадобилось добавлять 297 физических каналов.</p>
+<h3 id="один-пример-с-двумя-направлениями">Один пример с двумя направлениями</h3>
+<p>Пусть <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=(0,1,0)</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z=(1,0,0)</annotation></semantics></math>. В фазе <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mrow><mi>y</mi><mi>z</mi></mrow></msub><annotation encoding="application/x-tex">M_{yz}</annotation></semantics></math> частные рёбра стороны <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> несут первый адрес, углы — второй. На следующем такте они меняются ролями.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Такт</th>
+<th>Общее показание <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math></th>
+<th>Разностное чтение <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math></th>
+<th>Вклад <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mi>A</mi></msub><annotation encoding="application/x-tex">h_A</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0,0)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,1,0)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>−</mi><mn>4</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,-4,0)</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0,0)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0,0)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>4</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-4,0,0)</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0,0)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,1,0)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>−</mi><mn>4</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,-4,0)</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>На стороне <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> в каждый момент вклад противоположен. У наблюдателя суммы отсутствует признак смены фаз. Наблюдатель разности получает локальные часы с периодом два. Это различимость последовательности в автомате с уже заданным тактом. Чтобы получить стрелу времени, двух чередующихся фаз недостаточно.</p>
+<p><a id="reading"></a></p>
+<h2 id="диафрагма-восприятия-как-протокол">5. Диафрагма восприятия как протокол</h2>
+<p><strong>Пассивное чтение.</strong> В состоянии <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mrow><mi>y</mi><mi>z</mi></mrow></msub><annotation encoding="application/x-tex">M_{yz}</annotation></semantics></math> вклад в порт идёт только от рёбер. Поэтому <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">D(t)=y</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">D(t+1)=z</annotation></semantics></math>. Два снимка восстанавливают всё состояние, включая фазу. При считывании отдельных тритов шесть показаний минимальны для 729 равновозможных вариантов, поскольку <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>3</mn><mn>5</mn></msup><mo>&lt;</mo><mn>729</mn></mrow><annotation encoding="application/x-tex">3^5&lt;729</annotation></semantics></math>. Никакое предположение о распределении вероятностей для этого подсчёта не требуется.</p>
+<p><strong>Разделение.</strong> Скопируем общие порты на обе стороны и далее разрешим каждой ячейке обновляться только по своим соседям. В первый такт сторона <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> показывает <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>, во второй — <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>, а сторона <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> показывает противоположные тройки. Полный перебор подтверждает возврат к первому разделённому снимку на третьем такте. При <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">y=z</annotation></semantics></math> разделённое состояние неподвижно уже с первого такта. В отличие от пассивного чтения, здесь изменилась сама сеть.</p>
+<p><strong>Запись разности.</strong> Сохраним общие порты, но в каждом такте будем записывать туда <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> вместо <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>. Это режим reverse_B из <a href="https://github.com/Valentin-Kretov/Kretov-Matrix-3.0/blob/25c5863794f69638cd845783c61d72fde296aca2/verify_directed_junction.py">исходного исследования стыка</a>. Для первоначально неподвижных <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>y</mi></msub><annotation encoding="application/x-tex">F_y</annotation></semantics></math> результат зависит от числа активных координат.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(y)</annotation></semantics></math></th>
+<th>Такт 0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5 и далее</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td>0</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2 или 3</td>
+<td>0</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math></td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Здесь 0 означает тройку нулей. Для 20 направлений на графе 54 получается импульс длиной четыре такта, после которого шов снова нейтрален. Это конечный импульс, а не периодическое вращение. В контроле с обращением сразу обоих входов все 27 исходных равновесий сохраняются. При чтении только стороны <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> ненулевое показание сохраняется. Так можно отделить эффект обратного действия от простого появления разности.</p>
+<p>На графе 50 для тех же 729 рекуррентных состояний два разностных снимка дают только <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>19</mn><mn>2</mn></msup><mo>=</mo><mn>361</mn></mrow><annotation encoding="application/x-tex">19^2=361</annotation></semantics></math> различимый результат. Информация о том, какое из девяти равновесий соответствовало нулевой тройке, недоступна на одних портах.</p>
+<h3 id="как-прочитать-равновесие-тремя-локальными-датчиками">Как прочитать равновесие тремя локальными датчиками</h3>
+<p>Рассмотрим более строгий опыт. Доступны только отдельные узлы неподвижной пары. Суммы соседей прибор не видит. Граф остаётся соединённым.</p>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 36%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Условие</th>
+<th style="text-align: right;">Граф 50</th>
+<th style="text-align: right;">Граф 54</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Максимум разных ответов трёх заранее выбранных датчиков</td>
+<td style="text-align: right;">23 из 27</td>
+<td style="text-align: right;">23 из 27</td>
+</tr>
+<tr class="even">
+<td>Минимум фиксированных датчиков для полного различения</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td>Минимум чтений при выборе очередного узла по предыдущим ответам</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"><strong>3</strong></td>
+</tr>
+</tbody>
+</table>
+<p>На графе 54 пусть скрытый адрес равен <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x,y,z)</annotation></semantics></math>. Первые два измерения берутся на стороне <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> в серединах рёбер <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,1,-1)</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,1,1)</annotation></semantics></math>. Их показания</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mi>−</mi><mo>sgn</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>−</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>j</mi><mo>=</mo><mi>−</mi><mo>sgn</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>+</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+i=-\operatorname{sgn}(y-z),\qquad j=-\operatorname{sgn}(y+z)
+</annotation></semantics></math></p>
+<p>однозначно дают <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>−</mi><mo>sgn</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>+</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y=-\operatorname{sgn}(i+j)</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo>sgn</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>−</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z=\operatorname{sgn}(i-j)</annotation></semantics></math>. Это тот же принцип восстановления из суммы и разности, который использован в «Матрице 3.0».</p>
+<table>
+<thead>
+<tr class="header">
+<th>Что известно</th>
+<th>Третий адрес</th>
+<th>Как получить <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y=0</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1,0)</annotation></semantics></math></td>
+<td>Обратить знак показания</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y\ne0</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z=0</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0,1)</annotation></semantics></math></td>
+<td>Обратить знак показания</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>z</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y=z\ne0</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1,-1)</annotation></semantics></math></td>
+<td>Взять показание</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>−</mi><mi>z</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y=-z\ne0</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1,1)</annotation></semantics></math></td>
+<td>Взять показание</td>
+</tr>
+</tbody>
+</table>
+<p>В каждом случае вклад известных координат в скалярное произведение равен нулю. Значит, третье чтение выделяет ровно неизвестный трит. Двух чтений недостаточно, поскольку они дают максимум девять ответов.</p>
+<p>В этом опыте диафрагма расширяется за счёт <strong>выбора следующего вопроса по уже полученному ответу</strong>. Число чтений равно трём, но третья точка подвижна. Физически прибору нужен доступ к нескольким адресам. Это конкретная математическая модель последовательного внимания, границы которой можно проверить на другом графе.</p>
+<p><a id="four"></a></p>
+<h2 id="четыре-потока-пять-вершин-и-один-скрытый-компонент">6. Четыре потока, пять вершин и один скрытый компонент</h2>
+<p>Первичные рассуждения начинают с четырёх равных вкладов. В расчёте пентатопа в препринте фигурируют пять весов. Обе записи согласуются, если назвать используемую грань.</p>
+<p>Пусть <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>i</mi></msub><annotation encoding="application/x-tex">P_i</annotation></semantics></math> — четыре трёхмерных вектора <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>i</mi></msub><annotation encoding="application/x-tex">p_i</annotation></semantics></math> из теоремы 1, а <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> — матрица со столбцами <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>i</mi></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">P_i/2</annotation></semantics></math>. Тогда <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mn>𝟏</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">B\mathbf1=0</annotation></semantics></math> и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msup><mi>B</mi><mi>𝖳</mi></msup><mo>=</mo><msub><mi>I</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">BB^\mathsf T=I_3</annotation></semantics></math>. Если <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> — четыре угловых трита стороны <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> на графе 54, прямая подстановка в четыре строки классификации даёт</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>v</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mn>2</mn><mi>y</mi><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mi>y</mi><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mi>.</mi></mtd></mtr></mtable></mrow><mspace width="2.0em"></mspace><mi>y</mi><mo>=</mo><mo>sgn</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+Bv=\begin{cases}
+2y,&amp;r(y)=1,\\
+y,&amp;r(y)=0,2,3.
+\end{cases}
+\qquad y=\operatorname{sgn}(Bv).
+</annotation></semantics></math></p>
+<p>Это ещё один способ прочитать те же 27 адресов. Выбрав <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Φ</mi><mo>=</mo><mn>2</mn><mn>𝟏</mn><mo>+</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">\Phi=2\mathbf1+v</annotation></semantics></math>, получим <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>Φ</mi><mo>=</mo><mi>B</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">B\Phi=Bv</annotation></semantics></math>. Число 2 здесь задаёт общий фон, который исчезает при вычитании среднего. Трёхзначное возмущение <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> имеет другое назначение, чем четырёхзначный алфавит регистра из приложения 01.</p>
+<p>На графе 50 для положительного тетраэдра обозначим триты рёбер через <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">e_{ij}</annotation></semantics></math>, а четыре точные суммы через <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>i</mi></msub><mo>=</mo><mi>−</mi><msub><mo>∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></msub><msub><mi>e</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">m_i=-\sum_{j\ne i}e_{ij}</annotation></semantics></math>. Тогда</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>m</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>e</mi><mrow><mi>c</mi><mi>d</mi></mrow></msub><mo>−</mo><msub><mi>e</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>,</mo><msub><mi>e</mi><mrow><mi>b</mi><mi>d</mi></mrow></msub><mo>−</mo><msub><mi>e</mi><mrow><mi>a</mi><mi>c</mi></mrow></msub><mo>,</mo><msub><mi>e</mi><mrow><mi>b</mi><mi>c</mi></mrow></msub><mo>−</mo><msub><mi>e</mi><mrow><mi>a</mi><mi>d</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>h</mi><mi>A</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+Bm=(e_{cd}-e_{ab},e_{bd}-e_{ac},e_{bc}-e_{ad})=h_A.
+</annotation></semantics></math></p>
+<p>Равенство получается при раскрытии трёх строк матрицы и соответствует портам <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>:</mo><mi>a</mi><mi>b</mi><mo>,</mo><mi>X</mi><mo>:</mo><mi>a</mi><mi>c</mi><mo>,</mo><mi>X</mi><mo>:</mo><mi>a</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">X:ab,X:ac,X:ad</annotation></semantics></math>. Таким образом, четырёхкомпонентная запись уже присутствует в исходной проводке. Там входами служат суммы на вершинах до взятия знака. В новом опыте используются сами угловые триты. Перепутать эти входы означало бы потерять часть различий.</p>
+<h3 id="пентатоп">Пентатоп</h3>
+<p>Стандартное представление правильного 4-симплекса живёт в четырёхмерной гиперплоскости нулевой суммы в <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ℝ</mi><mn>5</mn></msup><annotation encoding="application/x-tex">\mathbb R^5</annotation></semantics></math>. Для пяти весов <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> сначала вычтем общее среднее. Затем выберем грань первых четырёх вершин. Её трёхмерная проекция задаётся матрицей <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>B</mi><mspace width="0.222em"></mspace><mspace width="0.222em"></mspace><mn>0</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[B\ \ 0]</annotation></semantics></math>. Четвёртая координата внутри гиперплоскости направлена вдоль</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msqrt><mn>20</mn></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">
+n=(1,1,1,1,-4)/\sqrt{20}.
+</annotation></semantics></math></p>
+<p>Поэтому равномерное состояние <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,2,2,2,2)</annotation></semantics></math> даёт ноль. Сдвиг первой и второй компонент на <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>ϵ</mi><mo>,</mo><mi>−</mi><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">+\epsilon,-\epsilon</annotation></semantics></math> даёт <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\epsilon(0,1,1)</annotation></semantics></math> в наших осях. Точная длина равна <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>2</mn></msqrt><mrow><mo stretchy="true" form="prefix">|</mo><mi>ϵ</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">\sqrt2|\epsilon|</annotation></semantics></math> при выбранной нормировке. Сдвиг вдоль <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> даёт нулевую тройку, хотя состояние в четырёхмерной гиперплоскости изменилось. Этот контроль показывает, какие флуктуации вообще видны при выбранной диафрагме.</p>
+<p>В коде препринта проекция выполнена отсечением одной декартовой координаты. Здесь направление определено геометрией выбранной грани. Координаты и масштабы двух экспериментов нельзя отождествлять без преобразования базиса.</p>
+<h3 id="что-даёт-этот-результат-и-где-проходит-граница">Что даёт этот результат и где проходит граница</h3>
+<ol type="1">
+<li><strong>Ноль и память.</strong> При известном правиле наблюдения можно в точности сосчитать, сколько внутренних состояний даёт один и тот же ноль.</li>
+<li><strong>Время и различимость.</strong> Смена фаз доступна наблюдателю разности и скрыта от наблюдателя суммы. Происхождение самого такта и выбор начальной пары остаются за рамками опыта.</li>
+<li><strong>Выворот.</strong> Динамика даёт вершинам и рёбрам 26-симплекса явные представители. Вывод непрерывной геометрии, тороидальной склейки и физических констант требует новых законов.</li>
+<li><strong>Направление.</strong> Состояние с ненулевой внутренней структурой уже содержит различие. Сохранение либо проявление этого различия не объясняет самопроизвольное нарушение симметрии полностью нулевого поля.</li>
+<li><strong>Независимая проверка.</strong> Полученные числа следуют из правил конечной модели. Эмпирических данных о частицах, космологии или сознании для выбора коэффициентов не использовалось.</li>
+</ol>
+<h2 id="что-именно-проверено-в-исходной-работе">7. Что именно проверено в исходной работе</h2>
+<p>Зафиксирована <a href="https://github.com/Valentin-Kretov/Kretov-Matrix-3.0/tree/25c5863794f69638cd845783c61d72fde296aca2">редакция 25c5863</a>. Ключевые зависимости исследования перечислены ниже.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Материал</th>
+<th>Роль</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/Valentin-Kretov/Kretov-Matrix-3.0/blob/25c5863794f69638cd845783c61d72fde296aca2/theory/FUNDAMENTAL_THEORY.md">Фундаментальная теория</a> и <a href="https://github.com/Valentin-Kretov/Kretov-Matrix-3.0/blob/25c5863794f69638cd845783c61d72fde296aca2/axioms/FOUNDATIONAL_AXIOMS.md">аксиомы</a></td>
+<td>Полнота, структурное ограничение, разделение арифметического нуля и <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mn>0</mn><mi>∞</mi></msub><annotation encoding="application/x-tex">0_\infty</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/Valentin-Kretov/Kretov-Matrix-3.0/blob/25c5863794f69638cd845783c61d72fde296aca2/geometry/cell.py">Геометрия</a> и <a href="https://github.com/Valentin-Kretov/Kretov-Matrix-3.0/blob/25c5863794f69638cd845783c61d72fde296aca2/dynamics/ternary_automaton.py">автомат</a></td>
+<td>Все 27 списков соседей исходного графа и знак точной суммы</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/Valentin-Kretov/Kretov-Matrix-3.0/blob/25c5863794f69638cd845783c61d72fde296aca2/verify_shared_intersections.py">Общие пересечения</a></td>
+<td>Независимая сверка всех 837 размеченных состояний</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/Valentin-Kretov/Kretov-Matrix-3.0/blob/25c5863794f69638cd845783c61d72fde296aca2/validation/Full_Shell_Dynamics.md">Полная динамика оболочки</a></td>
+<td>Функция двух снимков и предел периода</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/Valentin-Kretov/Kretov-Matrix-3.0/blob/25c5863794f69638cd845783c61d72fde296aca2/validation/Autonomous_Shell_Trace.md">Автономная запись</a></td>
+<td>Пример восстановления следа по двум показаниям при другом протоколе</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/Valentin-Kretov/Kretov-Matrix-3.0/blob/25c5863794f69638cd845783c61d72fde296aca2/CORE_3_0.md">Ядро 3.0</a> и <a href="https://github.com/Valentin-Kretov/Kretov-Matrix-3.0/tree/25c5863794f69638cd845783c61d72fde296aca2/research/phase_response">исследования после фиксации ядра</a></td>
+<td>Разграничение закреплённого и активного центра, четырёхтактной волны и конечного импульса</td>
+</tr>
+</tbody>
+</table>
+<p>Повторно выполнены исходные verify_all.py и verify_shared_intersections.py. Набор verify_all.py проверяет зафиксированное ядро. Остальные программы репозитория не входят автоматически в этот запуск. Дополнительно сопоставлены 6 561 пример сложения, все списки соседей, 837 полных конфигураций и 108 траекторий портов из четырёх режимов для исходного нулевого шва.</p>
+<p><a id="run"></a></p>
+<h2 id="как-воспроизвести-результат">8. Как воспроизвести результат</h2>
+<p>Распакуйте архив. Для независимого расчёта достаточно стандартной библиотеки Python 3.10 или новее. Из папки с файлами выполните</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> verify_hidden.py</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> cycles.py</span></code></pre></div>
+<p>Ожидаемые последние строки — <strong>K-SCSL 02 PASS</strong> и <strong>K-SCSL 02 CYCLES PASS</strong>. Арифметика поля использует сбалансированные троичные строки. Счётчики, номера адресов и вывод таблиц используют обычные целые числа. В расчёте нет округления или случайного выбора.</p>
+<ul>
+<li><a href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/research/verify_hidden.py">verify_hidden.py</a> перечисляет все <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>3</mn><mn>4</mn></msup><annotation encoding="application/x-tex">3^4</annotation></semantics></math> угловых слова для каждого из <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>3</mn><mn>3</mn></msup><annotation encoding="application/x-tex">3^3</annotation></semantics></math> возможных антиподальных портовых слов. Рёбра определяются однозначно. Затем скрипт попарно соединяет допустимые стороны, проверяет неподвижность и строит дерево адаптивного чтения. В контроле без антиподальности проверяются все <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>3</mn><mn>8</mn></msup><annotation encoding="application/x-tex">3^8</annotation></semantics></math> угловых слов при нулевом шве.</li>
+<li><a href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/research/cycles.py">cycles.py</a> проверяет обе фазы каждой пары равновесий на обоих графах, пассивное чтение и реальное разделение. Доказательство полноты использует двудольность и симметрию, поэтому перебирать все тритовые поля на 47 узлах не требуется.</li>
+<li><a href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/research/states.csv">states.csv</a> содержит 54 строки, по 27 на граф. VA и VB — углы двух сторон. EA и EB — их рёбра. Для графа 50 порядок углов <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">a,b,c,d</annotation></semantics></math>, рёбер <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi><mo>,</mo><mi>a</mi><mi>c</mi><mo>,</mo><mi>a</mi><mi>d</mi><mo>,</mo><mi>b</mi><mi>c</mi><mo>,</mo><mi>b</mi><mi>d</mi><mo>,</mo><mi>c</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">ab,ac,ad,bc,bd,cd</annotation></semantics></math>. Для графа 54 порядок углов указан в теореме 1, порядок рёбер — 0+−, 0++, +−0, +0−, +0+, ++0. Столбцы hx, hy, hz содержат точные суммы стороны A в десятичной записи. Последний столбец показывает тройки в режиме записи разности до первого неподвижного снимка включительно.</li>
+<li><a href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/research/cycles.csv">cycles.csv</a> содержит 351 неупорядоченную пару графа 54, расстояние и тритовые слова стороны A для двух фаз. Сторона B получается обращением знаков. Тритовые колонки импортируются как текст, чтобы сохранить начальные нули и знаки.</li>
+<li><a href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/research/results-02.txt">results-02.txt</a> содержит вывод проверок. Параметр --csv создаёт таблицы заново в папке без одноимённых файлов. Существующие таблицы защищены от перезаписи.</li>
+<li><a href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/research/crosscheck.py">crosscheck.py</a> выполняет дополнительную сверку с локальной копией указанной редакции исходного проекта. Пример команды при соседнем расположении папок приведён ниже.</li>
+</ul>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-B</span> crosscheck.py ../Kretov-Matrix-3.0</span></code></pre></div>
+<p><strong>Итог.</strong> Граница может сохранять полное равновесие, пока внутри меняется порядок двух направлений. Устройство наблюдения определяет, увидим ли мы в каждом такте один и тот же ноль, различим ли пару или восстановим её фазу. В этом смысле разные картины одного процесса можно получить, оставляя сам процесс неизменным.</p>
+</main>
+<footer><a href="https://orcid.org/0009-0008-8133-6169">© Кретов Валентин Александрович · ORCID</a> · <a href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/research/K-SCSL-02.md">GitHub</a> · <a href="sitemap.xml">Sitemap</a></footer></body></html>
