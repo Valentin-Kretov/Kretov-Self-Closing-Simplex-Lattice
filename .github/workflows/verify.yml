@@ -1,0 +1,52 @@
+name: K-SCSL verification and IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['verify.py', 'research/**', '.github/workflows/verify.yml']
+  workflow_dispatch:
+    inputs:
+      notify:
+        description: Submit the published sitemap URLs to IndexNow
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reproduce equilibria and cycles
+        run: python3 verify.py
+      - name: Notify IndexNow of published K-SCSL pages
+        if: github.ref == 'refs/heads/main' && (inputs.notify || contains(github.event.head_commit.message, '[indexnow]'))
+        run: |
+          python3 - <<'PY'
+          from urllib.request import urlopen, Request
+          from xml.etree import ElementTree
+          import json
+          host = 'valentin-kretov.github.io'
+          base = 'https://' + host + '/Kretov-Self-Closing-Simplex-Lattice/'
+          key = 'a4082dbaae771af544ff7c5e5f6fb2df'
+          location = base + key + '.txt'
+          with urlopen(location, timeout=20) as res:
+              assert res.read().decode().strip() == key
+          with urlopen(base + 'sitemap.xml', timeout=20) as res:
+              urls = [e.text for e in ElementTree.parse(res).iterfind('.//{*}loc')]
+          assert urls and all(url.startswith(base) for url in urls)
+          for url in urls:
+              with urlopen(url, timeout=20) as res:
+                  assert res.status == 200 and res.url == url
+                  print(url)
+          data = dict(host=host, key=key, keyLocation=location, urlList=urls)
+          req = Request('https://api.indexnow.org/indexnow',
+                        data=json.dumps(data).encode(),
+                        headers={'Content-Type': 'application/json; charset=utf-8'})
+          with urlopen(req, timeout=30) as res:
+              print('IndexNow HTTP', res.status)
+              with open(__import__('os').environ['GITHUB_STEP_SUMMARY'], 'a') as report:
+                  print('IndexNow HTTP', res.status, '·', len(urls), 'URLs', file=report)
+          PY
