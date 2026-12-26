@@ -1,0 +1,11 @@
+4D register: 256 words, 175 images, 27 ternary addresses, preimages {0: 4, 1: 18, 2: 24, 3: 16}
+26-simplex: orthogonal rows, kernel on zero-sum subspace = 23; pairs {1: 54, 2: 99, 3: 104, 4: 66, 5: 24, 6: 4}
+L spectrum {0: 1, 1: 3, 2: 3, 3: 4, 4: 6, 5: 3, 6: 3, 7: 3, 9: 1}
+Central weights {0: '1/27', 3: '2/9', 6: '4/9', 9: '8/27'}
+Moments 0..10 and central annihilating polynomial verified
+Combined kernel = 20; central ranks for h=0, 1/10, 1: 4, 4, 2
+dt=0.0100  C(8)=0.0246888132  max|C|=0.039653590  max relative energy drift=9.9942e-05
+dt=0.0050  C(8)=0.0246865362  max|C|=0.039654106  max relative energy drift=2.4986e-05
+dt=0.0025  C(8)=0.0246859667  max|C|=0.039654234  max relative energy drift=6.2466e-06
+Control q=0 and inversion q -> -q verified
+K-SCSL 01 PASS

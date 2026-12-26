@@ -1,0 +1,19 @@
+Graph 50
+Fixed: isolated, joined, changes(0/1/2), cancellation 61 837 [227, 472, 138] 90
+Zero seam: counts by number of active axes {0: 9, 1: 6, 2: 12}
+adaptive triple False
+Best fixed triple / successful panels of four: (23, 912)
+Without antipodal constraint: local candidates, joined neutral states 441 2605
+Graph 54
+Fixed: isolated, joined, changes(0/1/2), cancellation 75 557 [243, 192, 122] 74
+Zero seam: counts by number of active axes {0: 1, 1: 6, 2: 12, 3: 8}
+adaptive triple True
+Best fixed triple / successful panels of four: (23, 256)
+Without antipodal constraint: local candidates, joined neutral states 335 1085
+K-SCSL 02 PASS
+Graph 50 phases 729 two-cycles 351 ordered readings 361
+Distance histogram: {1: 54, 2: 99, 3: 104, 4: 66, 5: 24, 6: 4}
+Graph 54 phases 729 two-cycles 351 ordered readings 729
+K-SCSL 02 CYCLES PASS
+PASS: 6561 sums, 27 adjacency lists, 837 labelled fixed states, 108 port traces
+ALL BENCHMARKS VERIFIED
