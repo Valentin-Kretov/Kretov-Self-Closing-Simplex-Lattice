@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Единая периодическая таблица резонансов реальности Кретова · 3D-калькулятор K-SCSL</title>
+<meta name="description" content="Интерактивная Матрица Кретова 3.0. Вращение 27-узловой ячейки, девять уровней Лапласиана, 243 спектральных веса, кодоны и скрытая память.">
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#060b13;--p:#0c1421;--l:#213146;--m:#94a9c1;--c:#59e2ed;--g:#ffd181;--mono:'SFMono-Regular',Consolas,monospace}
+body{margin:0;color:#e8f1ff;background:var(--bg);font:14px/1.45 Arial,sans-serif}
+button,select{background:#101d2e;border:1px solid var(--l);border-radius:8px;color:inherit;cursor:pointer;font:inherit;padding:8px 12px;transition:background .16s,border-color .16s}
+button:hover,select:hover{border-color:#5a829b;background:#182c40}
+:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+button.on{border-color:var(--c);color:var(--c);background:#10303c}
+svg{width:19px;height:19px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+button svg{pointer-events:none}a{color:var(--c);text-decoration:none}a:hover{text-decoration:underline}
+[hidden]{display:none!important}
+header{border-bottom:1px solid var(--l);background:#0a111d}
+.wrap{max-width:1640px;margin:auto;padding:0 3vw}
+.row,nav,.brand,.tools,.legend,.stats,.tabs{display:flex;align-items:center;gap:12px}
+.row{justify-content:space-between}
+nav{height:74px;justify-content:space-between;gap:20px}
+.brand{font:bold 22px Arial;letter-spacing:1px;white-space:nowrap}
+.brand svg{height:42px;width:42px;color:var(--c);stroke-width:1.15}
+.brand small{font:12px Arial;color:var(--m);letter-spacing:.3px;display:block;margin-top:3px}
+.tabs{gap:4px;padding:4px;background:#060d17;border:1px solid var(--l);border-radius:12px}
+.tabs button{background:none;color:var(--m);border-color:transparent;font-weight:600}
+.tabs button.on{background:#152939;border-color:#264354;color:var(--c)}
+button svg{margin-right:7px}
+#pulse{color:#08151e;background:var(--c);border:0;font-weight:bold;padding:11px 16px}
+#pulse:hover{background:#a1fbff}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(21px,2.1vw,34px);line-height:1.2;letter-spacing:-.7px;font-weight:600}
+.intro{margin:23px 0 19px}
+.tag,.label{font:11px/1.5 var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:var(--m)}
+.tag{color:var(--c)}
+.tag:before,.dot{display:inline-block;content:'';height:7px;width:7px;border-radius:50%;background:currentColor;margin-right:8px;box-shadow:0 0 9px currentColor}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(345px,28vw,440px);gap:16px}
+.panel{background:var(--p);border:1px solid var(--l);border-radius:16px;overflow:hidden}
+.stage{position:relative;min-height:clamp(490px,58vh,760px);background:radial-gradient(ellipse at 50% 46%,#10273e,#091524 52%,#070e1a 83%)}
+canvas{width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+.hud{position:absolute;top:21px;left:23px;pointer-events:none}
+h2{font-size:18px;font-weight:600;letter-spacing:-.25px}
+.stats{color:var(--m);font:12px var(--mono);margin-top:7px;gap:9px}
+.stats b{color:#dfebfc;font-weight:400}
+.tools{position:absolute;right:17px;top:18px;gap:7px;flex-direction:column}
+.tools button,.square{width:35px;height:35px;padding:0;background:#0d1928dd}
+.tools svg,.square svg{margin:0}
+.legend{position:absolute;bottom:15px;left:0;right:0;justify-content:center;flex-wrap:wrap;gap:7px 19px;pointer-events:none}
+.legend button{background:#080f1c99;pointer-events:auto;font-size:12px;color:#c1d1e4;padding:5px;border:0}
+.legend button:hover{color:white;background:#183245}
+.legend small{font:12px var(--mono);margin-left:5px;color:var(--m)}
+aside{padding:19px 21px;display:flex;flex-direction:column}
+aside .row{gap:6px}
+aside h2 svg,.spectrum h2 svg{color:var(--c);margin-right:9px}
+#nodeTitle{font-size:21px;font-weight:bold;margin:13px 0 9px}
+.coords{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.coords div{background:#080f1b;border:1px solid #1e2c40;padding:7px 10px;border-radius:7px;display:flex;justify-content:space-around;font:14px var(--mono);color:var(--m)}
+.coords strong{color:#f5f9ff}
+#details{display:grid;flex:1}
+.detail{border-top:1px solid var(--l);padding:11px 0 9px;margin-top:4px;line-height:1.4;color:#b1c2d7;font-size:13px}
+.detail b{display:block;color:#e2ecfc;margin-bottom:4px;font-size:14px}
+.detail svg{height:16px;width:16px;color:#79cddd;margin-right:8px}
+#idpick{padding:5px 7px;font:12px var(--mono)}
+#weight{font:12px var(--mono);color:var(--c);margin-top:10px}
+.spectrum{margin-top:16px;padding:18px 22px}
+.spectrum .row{flex-wrap:wrap}
+.modes{display:grid;grid-template-columns:repeat(10,1fr);gap:9px;margin:15px 0}
+.modes button{min-width:0;font:600 17px var(--mono);padding:10px 0;position:relative}
+.modes small{display:block;color:var(--m);font:11px var(--mono);margin-top:5px}
+.modes .on small{color:#85d7df}
+#summary{color:#ccdaeb}
+#summary b{color:var(--c)}
+details{margin-top:12px;color:var(--m)}
+summary{cursor:pointer;color:#abbed5}
+#mirror{margin-top:9px;font:13px/1.8 var(--mono)}
+#memory{padding:15px 20px;margin-top:14px;background:#0b1c28;border-color:#2b5864}
+#memory .row{flex-wrap:wrap}
+#memory p{color:#b4cde1;margin:8px 0}
+#readout{font:14px/1.8 var(--mono);color:var(--g)}
+#trace{width:100%;height:55px;stroke:var(--c)}
+#tip{position:absolute;pointer-events:none;background:#07101df5;padding:6px 9px;border:1px solid #3c5976;border-radius:6px;font:12px var(--mono)}
+footer{color:var(--m);padding:20px 0 26px;font-size:12px;flex-wrap:wrap}
+#tablePanel{padding:20px}
+.scroll{overflow:auto;margin-top:14px}
+table{width:100%;border-collapse:collapse;font:13px var(--mono);text-align:center;white-space:nowrap}
+th,td{padding:6px 3px;border-bottom:1px solid var(--l)}
+th{color:var(--m);font-weight:400}
+td:first-child,th:first-child{position:sticky;left:0;background:#0c1421;z-index:1}
+td button{font:12px var(--mono);padding:8px 4px;min-width:30px;border:1px solid transparent;border-radius:5px}
+td button:hover,td button.active{border-color:#fff}
+#tablePanel p{color:var(--m);margin-top:10px}
+#tablePanel .row{flex-wrap:wrap}
+#registry td,#registry th{text-align:left;padding:9px;white-space:normal;line-height:1.6}
+@media(max-width:980px){.wrap{padding:0 16px}.layout{grid-template-columns:minmax(0,1fr) 315px;gap:10px}.legend{gap:3px;max-width:330px;margin:auto}.legend button{width:46%;text-align:left}.tag{display:none}.hud{left:15px}.hud h2{font-size:16px}aside{padding:15px}.modes{gap:5px}.tabs button{padding:9px}.modes button{font-size:15px}}
+@media(max-width:800px){nav{height:auto;flex-wrap:wrap;gap:12px;padding:12px 0}.tabs{order:3;width:100%}.tabs button{flex:1;font-size:13px}.layout{grid-template-columns:1fr}.stage{min-height:clamp(425px,104vw,560px)}.intro{margin:16px 0}.modes{grid-template-columns:repeat(5,1fr)}.spectrum{padding:15px;margin-top:10px}.brand{font-size:18px;gap:7px}.brand svg{width:33px}#pulse{font-size:12px;padding:10px}.tools{right:10px;top:12px;gap:4px}.tools button{height:31px;width:31px}.wrap{padding:0 10px}.hud{top:14px}.stats{font-size:11px}.legend{bottom:6px}.layout aside{order:3}.layout{display:flex;flex-direction:column}.spectrum{order:2}.legend button{font-size:11px}.intro h1{font-size:21px}#tablePanel{padding:12px}}
+</style></head>
+<body>
+<header><nav class="wrap"><div class="brand"><svg viewBox="0 0 44 44"><path d="M22 2 40 12 40 32 22 42 4 32 4 12Z M22 2 40 32H4Z M22 42 4 12H40Z M4 12 40 32 M4 32 40 12 M22 2V42"/></svg><div>K-SCSL<small>Матрица Кретова 3.0</small></div></div>
+<div class="tabs"><button id="sceneTab" class="on" data-i="cube">3D-ячейка</button><button id="tableTab" data-i="grid">Таблица резонансов</button></div>
+<button id="pulse" data-i="wave">Скрытая память</button></nav></header>
+<main class="wrap">
+<div class="row intro"><h1>Единая периодическая таблица резонансов реальности Кретова</h1><span class="tag">Γ₂₇ · 3D-калькулятор</span></div>
+<section id="tablePanel" class="panel" hidden><div class="row"><h2>Спектральные веса · 9 × 27</h2><button id="openNode">Открыть узел в 3D ↗</button></div>
+<p>Строка — уровень λ, столбец — индекс узла. Число в ячейке равно 216 W. Выберите значение для расчёта.</p><div class="scroll"><table id="heat"></table></div><p id="result" aria-live="polite"></p>
+<details><summary>26 формул K-SCSL</summary><div class="scroll"><table id="registry"></table></div></details></section>
+<section class="panel" id="memory" hidden><div class="row"><h2>Скрытая память · встречные импульсы</h2><div class="row"><select id="axis" aria-label="Ось импульсов"><option>X</option><option>Y</option><option>Z</option></select><button id="reverse">± Сменить знак</button><button id="repeat">Повторить</button><button id="stop">Закрыть</button></div></div>
+<p>Встречная пара портов возбуждает нечётную волну. В центре сумма 2B = a₊ + a₋ остаётся нулевой. Разностный канал M = (a₊ − a₋)/2 осциллирует. Знак записи задаёт M(0). Голубой и розовый показывают полярность волны.</p>
+<div id="readout"></div><svg id="trace" viewBox="0 0 600 50" preserveAspectRatio="none"><path d="M0 25H600" stroke="#ffd181"/><path id="curve"/></svg></section>
+<div class="layout" id="layout">
+<section class="panel stage" id="stage"><canvas id="view" aria-label="Вращение перетаскиванием, масштаб колесом, выбор узла щелчком или стрелками" tabindex="0"></canvas>
+<div class="hud"><h2>Звёздчатый тетраэдр</h2><div class="stats"><span><b>27</b> узлов</span>·<span><b>54</b> ребра</span>·<span id="active">26 + 0∞</span></div></div>
+<div class="tools"><button data-i="plus" title="Приблизить" id="plus"></button><button data-i="minus" title="Отдалить" id="minus"></button><button data-i="rotate" title="Автовращение" id="spin"></button><button data-i="tri" title="Контуры тетраэдров" id="hull" class="on"></button><button data-i="reset" title="Исходный вид" id="reset"></button></div>
+<div id="legend" class="legend"></div><div id="tip" hidden></div></section>
+<aside class="panel"><div class="row"><h2 id="inspector">Инспектор узла</h2><select id="idpick" aria-label="Индекс узла"></select></div>
+<div id="nodeTitle"></div><div class="coords" id="coords"></div><div id="weight"></div><div id="details"></div></aside></div>
+<section class="panel spectrum" id="spectrum"><div class="row"><h2 id="spectitle">Спектр Лапласиана L₂₇</h2><span class="label">9 уровней · 27 мод</span></div>
+<div class="modes" id="modes"></div><div id="summary"></div>
+<details><summary>Зеркальный спектр L<sub>norm</sub></summary><div id="mirror"></div></details></section>
+<footer class="row"><span>K-SCSL · <a href="https://orcid.org/0009-0008-8133-6169">Кретов Валентин Александрович</a></span><a href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/research/K-SCSL-Resonances.md">Таблица Кретова · Markdown ↗</a><a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/formalization.html">Математическая формализация ↗</a></footer>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const paths={cube:'M12 2 22 7.5V17L12 22 2 17V7.5Z M2 7.5 12 13 22 7.5 M12 13V22',grid:'M3 3H21V21H3Z M3 9H21 M3 15H21 M9 3V21 M15 3V21',wave:'M1 12H6L10 3 14 21 18 12H23',plus:'M4 12H20 M12 4V20',minus:'M4 12H20',rotate:'M4 8A9 9 0 1 1 4 16 M4 3V8H9',tri:'M12 2 22 20H2Z M12 2V14L2 20 M12 14 22 20',reset:'M9 4H4V9 M15 4H20V9 M4 15V20H9 M20 15V20H15 M9 12H15 M12 9V15',focus:'M12 2V6 M12 18V22 M2 12H6 M18 12H22 M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12 M14 12A2 2 0 1 1 10 12A2 2 0 1 1 14 12',atom:'M3 3C10 -3 27 16 21 21S-4 9 3 3 M21 3C14 -3 -3 16 3 21S28 9 21 3 M11 12H13',flask:'M9 3H15 M10 3V10L4 20Q4 22 6 22H18Q20 22 20 20L14 10V3 M8 14H16',dna:'M5 2C5 12 19 12 19 22 M19 2C19 12 5 12 5 22 M6 6H18 M6 18H18 M9 3H15 M9 21H15'};
+const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>';
+document.querySelectorAll('[data-i]').forEach(b=>{b.insertAdjacentHTML('afterbegin',icon(b.dataset.i));if(b.title)b.setAttribute('aria-label',b.title)});
+$('inspector').insertAdjacentHTML('afterbegin',icon('focus'));$('spectitle').insertAdjacentHTML('afterbegin',icon('wave'));
+
+const levels=[[0, 1, "000", "Общее поле Полноты. Все узлы синфазны, градиентная энергия равна нулю", "Однородная фаза, одинаковое смещение всех узлов", "Общее движение комплекса без изменения внутренних расстояний"], [1, 3, "001", "Самый мягкий направленный триплет. Адреса e,μ,τ по трём ориентациям", "Газовый режим свободного переноса, осевой градиент концентрации", "Два домена движутся навстречу друг другу, средняя плоскость неподвижна"], [2, 3, "011", "Попарные каналы xy,yz,zx. Семейство нейтрино ν_e,ν_μ,ν_τ", "Жидкостный режим сдвига, три плоскости перераспределения", "Диагональные пары доменов меняют знак сигнала, две средние плоскости молчат"], [3, 4, "003 и 111", "Три осевых сжатия и один объёмный знакопеременный канал. Центр различает их при одной частоте", "Твёрдая фаза, осевое сжатие и чередование восьми углов", "Симметричное дыхание полости или переключение двух тетраэдров"], [4, 6, "013", "Шесть направленных комбинаций переноса и сжатия. Каналы обмена между осями", "Шесть упорядоченных пар осей деформации, чувствительность к ориентации связи", "Направленная передача от одного домена к поперечно сжатому участку"], [5, 3, "113", "Триплет верхнего типа u,c,t. Два нечётных направления и одно сжатие", "Плоскостное чередование с выделенной нормалью, рёберные мостики", "Передача между контактами по краям полости с нулём на портах"], [6, 3, "033", "Триплет нижнего типа d,s,b. Двойное сжатие, максимальная суммарная доля центра", "Двухосное уплотнение при сохранении однородности вдоль третьей оси", "Поперечное дыхание канала, сильный отклик внутренней полости"], [7, 3, "133", "Направленная мода составного узла, три оси выхода при двойном поперечном сжатии", "Колебание цепочки в поперечно жёстком окружении", "Перенос вдоль узкого канала с противоположными знаками на концах"], [9, 1, "333", "Верхняя граница спектра 3D-ячейки, предельное трёхосное сжатие", "Адрес границы устойчивости тяжёлых ядер, максимальное чередование соседних оболочек", "Локализованное сжатие ядра, обратный знак на шести ближайших участках"]];
+const registry=[["1", "Постоянная тонкой структуры (α ^(-1))", "(4^4)/(2) + 3^2 + (27)/(750) = (34259)/(250)", "137.036000"], ["2", "Отношение масс протона и электрона (m_p / m_e)", "27 × 68 + (4)/(26) = (23870)/(13)", "1836.153846"], ["3", "Отношение масс нейтрона и протона (m_n / m_p)", "1 + (1)/(27^2 - 3) = (727)/(726)", "1.001377410"], ["4", "Отношение масс мюона и электрона (m_μ / m_e)", "207 - (6)/(26) = (2688)/(13)", "206.769231"], ["5", "Отношение масс тау-лептона и электрона (m_τ / m_e)", "27 · 128 + 21 + (6)/(26)", "3477.230769"], ["6", "Параметр Коиде для лептонов (Q)", "(2)/(3)", "0.666667"], ["7", "Фазовый угол Коиде (θ _((Koide)))", "2/9 рад, портовая редукция", "0.222222"], ["8", "Константа сильного взаимодействия (α_s(M_Z))", "(1)/(8) - (1)/(144) = (17)/(144)", "0.118056"], ["9", "Угол Вайнберга (sin^2 θ_W)", "(3)/(13) = (6)/(26)", "0.230769"], ["10", "Вакуумное среднее Хиггса к массе протона (v / m_p)", "267 - 5 + (5)/(12)", "262.4167"], ["11", "Отношение масс бозона Хиггса и Z-бозона (m_H / m_Z)", "(11)/(8)", "1.3750"], ["12", "Угол Кабиббо (sin θ_C / V_(us))", "(9)/(40) = (3^2)/(4 × 10)", "0.225000"], ["13", "Солнечный угол нейтрино (sin^2 θ_(12))", "(4)/(13)", "0.307692"], ["14", "Атмосферный угол нейтрино (sin^2 θ_(23))", "(6)/(11)", "0.545455"], ["15", "Реакторный угол нейтрино (sin^2 θ_(13))", "(6)/(272) = (3)/(136)", "0.022059"], ["16", "Барионная асимметрия Вселенной (η = n_B / n_γ)", "(32)/(5 · 27^7) = (6.4)/(27^7)", "6.1183 × 10^(-10)"], ["17", "Космологическая постоянная (Λ / M_((Pl))^4)", "3^(-256) = (3^(4^4))^(-1)", "7.19 × 10^(-123)"], ["18", "Космологический состав (Ω_b : Ω_(DM) : Ω_Λ)", "(13)/(267) : (72)/(267) : (182)/(267)", "4.87% : 26.97% : 68.16%"], ["19", "Ранняя постоянная Хаббла (H_(0,(CMB)))", "(182 × 10)/(27) = (1820)/(27)", "67.4074( км/с/Мпк)"], ["20", "Локальная постоянная Хаббла (H_(0,(local)))", "(1820)/(27) × (13)/(12) = (5915)/(81)", "73.0247( км/с/Мпк)"], ["21", "Спектральный индекс пертурбаций (n_(s))", "1 - (9)/(256) = (247)/(256)", "0.964844"], ["22", "Архитектура генетического кода", "D=4 базис → 4^3 = 64 → 20 граней икосаэдра", "4 : 64 : 20"], ["23", "Отношение масс W- и Z-бозонов (m_W / m_Z)", "(128 - 9)/(135) = (119)/(135)", "0.881481"], ["24", "Загадка зарядового радиуса протона (R_(p,e) / R_(p,μ))", "1 + (1)/(24) = (25)/(24)", "1.041667"], ["25", "Юкавская константа связи топ-кварка (y_t = (√2m_t)/(v))", "1 - (1)/(114) = (113)/(114) (или 1 - (2)/(228))", "0.991228"], ["26", "Космологическая проблема Лития-7 ((Li)_((BBN)) / (Li)_((obs)))", "(27)/(9) = 3", "3.000000"]];
+const colors=['#ffd47b','#4edafa','#35e5b3','#ae89ff'],groups=['Центр','Порты','Рёбра','Вершины'];
+const xyz=i=>[1,3,9].map(k=>Math.floor(i/k)%3-1);
+const nodes=Array.from({length:27},(_,i)=>{
+ const s=xyz(i),h=s.reduce((a,x)=>a+x*x,0);
+ // Числители коэффициентов при знаменателе 6³
+ let w=[1];
+ for(const x of s){
+  const next=Array(w.length+3).fill(0);
+  w.forEach((v,j)=>{next[j]+=2*v;next[j+1]+=x?3*v:0;next[j+3]+=x?v:4*v});w=next
+ }
+ return {i,s,h,w,c:colors[h],codons:[]}
+});
+const edges=[],tetra=[];
+for(const a of nodes)for(const b of nodes.slice(a.i+1)){
+ const d=a.s.reduce((r,x,k)=>r+Math.abs(x-b.s[k]),0);
+ if(d===1)edges.push([a.i,b.i]);
+ if(a.h===3&&b.h===3&&d===4)tetra.push([a.i,b.i,a.s.reduce((x,y)=>x*y)])
+}
+const alphabet='TCAG',genetic='FFLLSSSSYY..CC.WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG';
+Array.from(genetic,(aa,i)=>{
+ const digits=[16,4,1].map(k=>Math.floor(i/k)%4);
+ const index=digits.reduce((r,d,k)=>r+[0,1,2,1][d]*3**k,0);
+ nodes[index].codons.push(digits.map(d=>alphabet[d]).join('')+'·'+(aa==='.'?'стоп':aa))
+});
+let sel=13,mode=-1,table=false,hover=-1;
+const dot=h=>'<span class="dot" style="color:'+colors[h]+'"></span>';
+const coord=s=>'('+s.map(x=>['−1','0','+1'][x+1]).join(', ')+')';
+const percent=w=>(100*w/216).toLocaleString('ru',{maximumFractionDigits:3})+' %';
+const weight=n=>mode===-1?216:n.w[mode];
+const port={14:'C · углерод',12:'H · водород',16:'O · кислород',10:'N · азот',22:'P · фосфор',4:'S · сера'};
+function inspect(){
+ const {i,h,s,c,codons,w}=nodes[sel],n=i-13;
+ $('idpick').value=i;
+ $('nodeTitle').innerHTML=dot(h)+['Центр Полноты 0<sub>∞</sub>','Октаэдральный порт','Рёберный узел','Вершина тетраэдра'][h];
+ $('nodeTitle').style.color=c;
+ $('coords').innerHTML=s.map((x,j)=>'<div>'+'XYZ'[j]+'<strong>'+['−1','0','+1'][x+1]+'</strong></div>').join('');
+ $('weight').textContent=mode<0?'Адрес n = '+n+'   ·   '+(6-h)+' связей   ·   '+codons.length+' кодон'+['ов','','а','','а','','','','ов'][codons.length]:'λ = '+mode+'   ·   W = '+w[mode]+'/216   ·   '+percent(w[mode]);
+ const info=[
+ ['cube','Топология',['Медиатор встречных потоков. Шесть равных выходов по осям ±X, ±Y, ±Z.','Прямой обмен с центром и четырьмя рёберными узлами. Доля пути к центру 1/5.','Мост между двумя портами и двумя вершинами. По 1/4 потока на каждую связь.','Замыкание трёх направлений. По 1/3 потока к трём рёберным узлам.'][h]],
+ ['atom','Физика',['Свёртка 4D-Плеромы {2, 2, 2, 2}. Центр считывает только λ = 0, 3, 6, 9.','Бозонные каналы γ, W±, Z⁰. Смена полярности на порту № '+(26-i)+'.','Направление калибровочного обмена между осями. Глюонное поле.','Фермионная конфигурация, составной барион. Тетраэдр '+(s[0]*s[1]*s[2]>0?'A':'B')+'.'][h]],
+ ['flask','Химия и материалы',['Кубическая симметрия. Баланс токов в сопряжении металлических ветвей Nb.',port[i]+'. Органоген, осевая симметрия порта.','Полупроводники Si, Ge и мосты Cu, Ag. Плоскость '+s.map((x,k)=>x?'XYZ'[k]:'').join('')+'.','Замкнутые оболочки He, Ne, Ar, Kr, Xe, Rn. Тройная ось вдоль диагонали.'][h]],
+ ['dna','Биоинформация и регистр',['Кубит 13 считывает сумму. Встречная пара хранит разность фаз.','Дифференциальная пара кубитов '+i+' ↔ '+(26-i)+'. Ввод и вывод сигнала.','Маршрутизация сигнала и компенсация асимметрии связей.','Хранение знака и контроль чётности двух тетраэдров.'][h]+'<br><span style="color:'+c+';font:12px var(--mono)">'+codons.join('  ')+'</span>']
+ ];
+ $('details').innerHTML=info.map(([ic,k,v])=>'<div class="detail"><b>'+icon(ic)+k+'</b>'+v+'</div>').join('');
+ $('result').textContent='№ '+i+'  '+coord(s)+'  ·  '+groups[h]+'  ·  '+(mode<0?'Все моды':'λ = '+mode+'  ·  '+w[mode]+'/216 = '+percent(w[mode]))+'  ·  '+codons.join('  ');
+ const prev=$('heat').querySelector('.active');if(prev)prev.classList.remove('active');
+ if(mode>=0)$('cell'+mode+'_'+sel).classList.add('active')
+}
+function pick(i){sel=Number(i);inspect()}
+$('idpick').innerHTML=nodes.map(n=>'<option value="'+n.i+'">Узел № '+n.i+'</option>').join('');
+$('idpick').onchange=e=>pick(e.target.value);
+groups.forEach((name,h)=>{
+ const b=document.createElement('button'),list=nodes.filter(n=>n.h===h).map(n=>n.i);
+ b.innerHTML=dot(h)+name+'<small>'+list.length+'</small>';b.title='Перейти к следующему узлу группы';
+ b.onclick=()=>pick(list[(list.indexOf(sel)+1)%list.length]);$('legend').append(b)
+});
+const modes=[[-1,27],...levels];
+for(const [l,m] of modes){
+ const b=document.createElement('button');b.innerHTML=(l<0?'Все':'λ '+l)+'<small>'+(l<0?'27 мод':'× '+m)+'</small>';b.onclick=()=>setMode(l);$('modes').append(b)
+}
+function setMode(l){
+ if(running)endPulse();
+ mode=l;Array.from($('modes').children).forEach((b,k)=>{const a=modes[k][0]===l;b.classList.toggle('on',a);b.setAttribute('aria-pressed',a)});
+ const level=levels.find(r=>r[0]===l);
+ $('active').textContent=l<0?'26 + 0∞':nodes.filter(n=>n.w[l]>0).length+' активных';
+ $('summary').innerHTML=l<0?'<b>Все уровни.</b> Выберите λ, чтобы увидеть распределение спектрального веса. Яркость узла соответствует его доле в выбранном уровне.':'<b>λ = '+l+' · '+level[2]+' · кратность '+level[1]+'.</b> '+level.slice(3).join(' · ');
+ inspect()
+}
+const r=[1,Math.sqrt(8/15),1/Math.sqrt(6),1/Math.sqrt(10)];
+$('mirror').innerHTML=r.map((v,k)=>(1-v).toFixed(6)+' ↔ '+(1+v).toFixed(6)+'  × '+(k?3:1)).join('<br>')+'<br>1,000000 × 7 · центр зеркала<br>ν ↔ 2 − ν. Нормированный спектр имеет собственные кратности.';
+$('heat').innerHTML='<tr><th>λ / №</th>'+nodes.map(n=>'<th style="color:'+n.c+'">'+n.i+'</th>').join('')+'</tr>'+levels.map(([l])=>'<tr><th>'+l+'</th>'+nodes.map(({i,s,w,c})=>'<td><button id="cell'+l+'_'+i+'" title="№ '+i+' '+coord(s)+' · λ '+l+' · '+percent(w[l])+'" style="background:'+c+(w[l]?Math.round(27+150*w[l]/96).toString(16):'04')+'">'+w[l]+'</button></td>').join('')+'</tr>').join('');
+$('heat').onclick=e=>{if(e.target.tagName==='BUTTON'){const [l,i]=e.target.id.slice(4).split('_').map(Number);sel=i;setMode(l)}};
+$('registry').innerHTML=[['№','Величина','Формула','Значение'],...registry].map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+function changeTab(t){
+ table=t;$('layout').hidden=t;$('tablePanel').hidden=!t;
+ $('sceneTab').classList.toggle('on',!t);$('tableTab').classList.toggle('on',t);
+ if(t&&running)endPulse();if(!t)resize()
+}
+$('sceneTab').onclick=$('openNode').onclick=()=>changeTab(false);
+$('tableTab').onclick=()=>changeTab(true);
+
+// Нечётная волна q'' + Lq = 0. Проекторы P₁, P₄, P₇ на паре портов.
+let running=false,startTime=0,sign=1,ports,components,q=nodes.map(()=>0),record=[];
+function lap(f){
+ const y=f.map(()=>0);for(const [a,b] of edges){y[a]+=f[a]-f[b];y[b]+=f[b]-f[a]}return y
+}
+function launch(){
+ changeTab(false);setMode(-1);pick(13);
+ const k=3**$('axis').selectedIndex;ports=[13+k,13-k];
+ const f=nodes.map(n=>n.i===ports[0]?2*sign:n.i===ports[1]?-2*sign:0);
+ components=[1,4,7].map(l=>[l,[1,4,7].filter(v=>v!==l).reduce((u,v)=>{
+  const y=lap(u);return u.map((x,i)=>(y[i]-v*x)/(l-v))
+ },f)]);
+ startTime=performance.now();running=true;record=[];$('memory').hidden=false;
+ $('pulse').textContent='↻ Повторить импульс';wave(0);
+}
+function wave(t){
+ const time=Math.min(12,Math.max(0,t));
+ q=nodes.map(n=>components.reduce((s,[l,f])=>s+f[n.i]*Math.cos(Math.sqrt(l)*time),0));
+ const a=q[ports[0]],b=q[ports[1]],m=(a-b)/2;
+ $('readout').textContent='Запись '+(sign>0?'+2 / −2':'−2 / +2')+'   ·   2B = '+(a+b).toFixed(3)+'   ·   центр = '+q[13].toFixed(3)+'   ·   M(t) = '+m.toFixed(3)+'   ·   M(0) = '+2*sign+(t>=12?'   ·   цикл завершён':'');
+ if(!record.length||time-record.at(-1)[0]>.035){record.push([time,m]);$('curve').setAttribute('d',record.map(([x,y],j)=>(j?'L':'M')+50*x+' '+(25-11*y)).join(''))}
+}
+function endPulse(){running=false;$('memory').hidden=true;$('pulse').innerHTML=icon('wave')+'Скрытая память';q.fill(0)}
+$('pulse').onclick=$('repeat').onclick=$('axis').onchange=launch;
+$('reverse').onclick=()=>{sign*=-1;launch()};$('stop').onclick=endPulse;
+const canvas=$('view'),ctx=canvas.getContext('2d');
+let W,H,dpr,yaw=-.67,pitch=.36,zoom=1,spin=false,hull=true,screen=[],last=0;
+function resize(){
+ const box=canvas.getBoundingClientRect();W=box.width;H=box.height;dpr=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)
+}
+new ResizeObserver(resize).observe(canvas);resize();
+function project([x,y,z]){
+ const a=x*Math.cos(yaw)+z*Math.sin(yaw),b=z*Math.cos(yaw)-x*Math.sin(yaw);
+ return [a,-y*Math.cos(pitch)+b*Math.sin(pitch),y*Math.sin(pitch)+b*Math.cos(pitch)]
+}
+function circle(x,y,r,fill,stroke,width=1){
+ ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);
+ if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}
+}
+function line(a,b,color,width=1){
+ ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()
+}
+function halo(x,y,r,c,a){
+ const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c+a);g.addColorStop(1,c+'00');circle(x,y,r,g)
+}
+const stars=Array.from({length:380},(_,i)=>[.5+.5*Math.sin(i*412.63),.5+.5*Math.cos(i*i*16.127),.2+(i%7)/9]);
+function background(cx,cy,R){
+ ctx.fillStyle='#82bbf021';
+ for(let i=12;i<W;i+=25)for(let j=12;j<H;j+=25)ctx.fillRect(i,j,1.3,1.3);
+ for(const [a,b,r] of stars)circle(a*W,b*H,r,'#c7e4ff39');
+ for(const k of [.78,1,1.04])circle(cx,cy,R*k,null,'#71b9f018');
+ for(let i=0;i<120;i++){
+  const t=i*Math.PI/60,pt=u=>({x:cx+Math.cos(t)*u,y:cy+Math.sin(t)*u});
+  line(pt(R),pt(R+(i%5?2.5:6)),i%5?'#6194b435':'#6194b46a')
+ }
+}
+function drawNode(n,t){
+ const {x,y,i,h,r,c}=n,chosen=i===sel||hover===i,off=!weight(n),pulse=1+.09*Math.sin(t*.003);
+ if(off){circle(x,y,4,'#102033',c+'70');if(chosen)circle(x,y,10,null,c);return}
+ const a=h?r:r*pulse;
+ if(!h)halo(x,y,a*4.2,c,'6a');
+ halo(x,y,a*2.7,c,'78');
+ const g=ctx.createRadialGradient(x-a*.3,y-a*.35,a*.02,x,y,a*1.1);
+ g.addColorStop(0,'#ffffff');g.addColorStop(.24,h?c:'#fff8d7');g.addColorStop(.64,c);g.addColorStop(.88,h?'#152d45':'#ae601b');g.addColorStop(1,c);
+ circle(x,y,a,g,c,1);circle(x,y,a+2,null,c+'40');
+ if(chosen){
+  circle(x,y,a+7,null,c,1.4);ctx.setLineDash([4,5]);circle(x,y,a+12,null,c+'af');ctx.setLineDash([])
+ }
+ if(running&&ports.includes(i)){
+  ctx.fillStyle='#fff';ctx.font='bold 14px monospace';ctx.fillText((i===ports[0]?sign:-sign)>0?'+2':'−2',x+14,y-14)
+ }
+}
+function render(now){
+ requestAnimationFrame(render);if(table||W<2||H<2||now-last<22)return;
+ const dt=Math.min(.07,(now-last)/1000);last=now;if(spin)yaw+=dt*.32;
+ const t=(now-startTime)/1000;
+ if(running)wave(t);
+ const cx=W/2,cy=H/2+(W<550?5:3),R=Math.min(W*.414,H*.41),scale=R*.574*zoom;
+ ctx.clearRect(0,0,W,H);background(cx,cy,R);
+ const peak=Math.max(...nodes.map(weight));
+ screen=nodes.map(n=>{
+  const [a,b,z]=project(n.s),p=9/(9-z);
+  const c=running&&Math.abs(q[n.i])>.02?(q[n.i]>0?'#62faff':'#ff829c'):n.c;
+  const r=[15,10,8,9][n.h]*Math.min(1,R/198)*p*Math.sqrt(zoom)*(.48+.52*Math.sqrt(weight(n)/peak));
+  return {...n,x:cx+scale*a*p,y:cy+scale*b*p,z,r,c}
+ });
+ if(hull){
+  ctx.setLineDash([6,4]);
+  for(const [a,b,v] of tetra)line(screen[a],screen[b],v>0?'#b084ff95':'#65ddff90',1.25);
+  ctx.setLineDash([])
+ }
+ for(const [a,b] of edges){
+  const u=screen[a],v=screen[b],hot=a===sel||b===sel,live=weight(u)&&weight(v);
+  line(u,v,live?(hot?'#ffdc8d9c':'#80cffe79'):'#789abd23',hot?1.8:1.2);
+  if(running&&t<12){
+   const f=q[a]-q[b],s=(t*1.4)%1,k=f>0?s:1-s,c=f>0?'#70faff':'#ff8499';
+   ctx.globalAlpha=Math.min(1,Math.abs(f)*3);
+   line(u,v,c+'aa',1.7);circle(u.x+(v.x-u.x)*k,u.y+(v.y-u.y)*k,2.4,c);ctx.globalAlpha=1
+  }
+ }
+ for(const n of [...screen].sort((a,b)=>a.z-b.z))drawNode(n,now);
+ const org={x:45,y:H-(W<550?109:71)};
+ ctx.font='11px monospace';
+ ['X','Y','Z'].forEach((name,j)=>{
+  const [x,y]=project([0,1,2].map(k=>+(j===k))),c=['#fc9e9d','#65e8c1','#88bdff'][j];
+  line(org,{x:org.x+x*26,y:org.y+y*26},c,1.6);ctx.fillStyle=c;ctx.fillText(name,org.x+35*x-3,org.y+35*y+4)
+ });
+}
+function setZoom(z){zoom=Math.max(.55,Math.min(2.4,z))}
+function toggleSpin(v){spin=v;$('spin').classList.toggle('on',spin);$('spin').setAttribute('aria-pressed',spin)}
+$('spin').onclick=()=>toggleSpin(!spin);$('plus').onclick=()=>setZoom(zoom*1.14);$('minus').onclick=()=>setZoom(zoom/1.14);
+$('hull').onclick=()=>{hull=!hull;$('hull').classList.toggle('on',hull);$('hull').setAttribute('aria-pressed',hull)};
+$('reset').onclick=()=>{yaw=-.67;pitch=.36;zoom=1;toggleSpin(false);if(!hull)$('hull').click();pick(13);setMode(-1)};
+const pointers=new Map();
+let moved=0;
+function hit(x,y){
+ let id=-1,best=Infinity;
+ for(const n of screen){const d=Math.hypot(n.x-x,n.y-y);if(d<Math.max(n.r+5,12)&&d<best){best=d;id=n.i}}
+ return id
+}
+function hideTip(){hover=-1;$('tip').hidden=true}
+canvas.onpointerdown=e=>{
+ hideTip();canvas.setPointerCapture(e.pointerId);toggleSpin(false);pointers.set(e.pointerId,[e.clientX,e.clientY]);moved=pointers.size>1?10:0
+};
+canvas.onpointermove=e=>{
+ const old=pointers.get(e.pointerId);
+ if(!old){
+  hover=hit(e.offsetX,e.offsetY);canvas.style.cursor=hover<0?'grab':'pointer';
+  $('tip').hidden=hover<0;
+  if(hover>=0){$('tip').textContent='№ '+hover+' '+coord(nodes[hover].s);$('tip').style.left=Math.min(W-155,e.offsetX+15)+'px';$('tip').style.top=Math.max(0,e.offsetY-35)+'px'}
+  return
+ }
+ const x=e.clientX,y=e.clientY,dx=x-old[0],dy=y-old[1];
+ moved+=Math.hypot(dx,dy);
+ if(pointers.size===2){
+  const [a,b]=Array.from(pointers.entries()).find(([id])=>id!==e.pointerId)[1];
+  setZoom(zoom*Math.hypot(x-a,y-b)/Math.max(1,Math.hypot(old[0]-a,old[1]-b)))
+ }else{yaw+=dx*.009;pitch+=dy*.009}
+ pointers.set(e.pointerId,[x,y])
+};
+canvas.onpointerup=e=>{pointers.delete(e.pointerId);const i=hit(e.offsetX,e.offsetY);if(moved<5&&i>=0)pick(i)};
+canvas.onpointercancel=e=>pointers.delete(e.pointerId);canvas.onpointerleave=hideTip;
+canvas.onwheel=e=>{e.preventDefault();setZoom(zoom*Math.exp(-e.deltaY*.001))};
+canvas.onkeydown=e=>{
+ const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:3,ArrowDown:-3,PageUp:9,PageDown:-9}[e.key];
+ if(delta){e.preventDefault();pick((sel+delta+27)%27)}
+};
+setMode(-1);requestAnimationFrame(render);
+</script></body></html>
