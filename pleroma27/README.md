@@ -68,8 +68,8 @@ The [mathematical formalization](../research/FORMALIZATION.md) separates three s
 **1. Balanced ternary channel maps.** For a full-precision training matrix, the forward codes and scale are
 
 ```math
-\gamma=\max(\operatorname{mean}(|W|),\epsilon),\qquad
-Q=\operatorname{round}(\operatorname{clip}(W/\gamma,-1,1)),\qquad
+\gamma=\max(\mathrm{mean}(|W|),\epsilon),\qquad
+Q=\mathrm{round}(\mathrm{clip}(W/\gamma,-1,1)),\qquad
 y=\gamma Qx+b.
 ```
 
