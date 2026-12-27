@@ -1,0 +1,10 @@
+Delta: 27 inputs, 729 probabilities, weight 2/9, mean-zero conditional weight 3/13
+Shell counts 1:10:16, total conditional probabilities 2/9,5/9,2/9
+U(1): low-band weight 12/52 = 3/13 at all 81 transverse edge inputs
+Gauss: neutral source PASS, uniform rotating charge excluded; transverse modes 52
+Delta probe: 161 internal-clock readings; max constraint residual 2.14e-15
+finite-difference constraint residual ratio 3.9998907
+relative two-mode periods (3,6)/(3,9): 1.670518642747
+two-mode fringe period in scale coordinate 7.5523267025
+FLRW input: radiation scaling, continuity, both Friedmann equations, 101 samples
+PASS
