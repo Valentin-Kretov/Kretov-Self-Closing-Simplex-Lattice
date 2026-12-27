@@ -10,6 +10,10 @@ K-SCSL · [10.5281/zenodo.25661656](https://doi.org/10.5281/zenodo.25661656) · 
 
 *Kretov Self-Closing Simplex Lattice* · **Valentin Alexandrovich Kretov** · [English](README.en.md) · [Сайт программы](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/)
 
+> **По логике модели квантовая механика описывает состояния и переходы внутри решётки, а ОТО — изменение геометрии самой решётки.**
+>
+> [Как читать K-SCSL](research/REVIEWER-RU.md) · [Карта исследований](research/README.md) · [Геометрия и проверки, §§12–29](research/geometry/)
+
 **[PLEROMA-27 (KP27) · Пост-трансформерная симплексная троичная архитектура ИИ](pleroma27/)**
 
 **Матрица Кретова 3.0 — локальное трёхмерное ядро K-SCSL.** [Перейти к корневой работе](https://github.com/Valentin-Kretov/Kretov-Matrix-3.0)

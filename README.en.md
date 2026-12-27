@@ -6,6 +6,10 @@ K-SCSL · [10.5281/zenodo.25661656](https://doi.org/10.5281/zenodo.25661656) · 
 
 **[Valentin Alexandrovich Kretov](https://orcid.org/0009-0008-8133-6169)** · [GitHub](https://github.com/Valentin-Kretov) · [Русский](README.md)
 
+> **In K-SCSL, quantum mechanics describes states and transitions within the lattice, while general relativity describes changes in the geometry of the lattice itself.**
+>
+> [Reading K-SCSL](research/REVIEWER-EN.md) · [Research map](research/README.md) · [Geometry and tests, §§12–29](research/geometry/)
+
 **[PLEROMA-27 (KP27) · Post-Transformer Symplectic Ternary AI Architecture](pleroma27/)**
 
 K-SCSL is a research program in discrete geometry, balanced ternary computation and mathematical physics. [Kretov Matrix 3.0](https://github.com/Valentin-Kretov/Kretov-Matrix-3.0) is its **local three-dimensional core**. Its 26 peripheral sites surround one center. The program asks how much information about the whole structure survives in a local observation.
