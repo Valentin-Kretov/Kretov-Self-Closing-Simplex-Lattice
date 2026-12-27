@@ -4,6 +4,8 @@
 
 K-SCSL · [10.5281/zenodo.25661656](https://doi.org/10.5281/zenodo.25661656) · v1.0.0 · [10.5281/zenodo.25661657](https://doi.org/10.5281/zenodo.25661657) · Kretov Matrix 3.0 · [10.5281/zenodo.24959836](https://doi.org/10.5281/zenodo.24959836)
 
+In K-SCSL, quantum mechanics describes states and transitions within the lattice, while general relativity describes changes in the geometry of the lattice itself. [Read the conceptual guide](../research/REVIEWER-EN.md) · [Lattice geometry and reproducible calculations](../research/geometry/)
+
 **[PLEROMA-27 Ω (Omega)](#pleroma-27-ω-omega)** · [Streaming PyTorch core](pleroma27_omega.py)
 
 **Kretov Pleroma-27 · Post-Transformer Symplectic Ternary Architecture**
