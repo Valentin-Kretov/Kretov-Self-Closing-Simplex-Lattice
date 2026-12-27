@@ -1,5 +1,7 @@
 # K-SCSL · 01. Что видит центр?
 
+> [Как читать модель](REVIEWER-RU.md) · [English guide](REVIEWER-EN.md) · [§§12–29. Геометрия и динамика](geometry/) · [Все исследования](README.md)
+
 **Самозамкнутая симплексная решётка Кретова**  
 Автор исследовательской концепции — [Кретов Валентин Александрович](https://orcid.org/0009-0008-8133-6169)  
 Математическое приложение к [меморандуму K-SCSL](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/README.md)

@@ -1,5 +1,7 @@
 # Единая периодическая таблица резонансов реальности Кретова
 
+> [Как читать модель](REVIEWER-RU.md) · [English guide](REVIEWER-EN.md) · [§§12–29. Геометрия и динамика](geometry/) · [Все исследования](README.md)
+
 [Открыть 3D-калькулятор](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/resonances/) · [Проверка 243 весов](verify_weights.py)
 
 **Самозамкнутая симплексная решётка Кретова · K-SCSL · Матрица 3.0**  
