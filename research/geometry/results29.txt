@@ -1,0 +1,12 @@
+13 axes, 78 pairs, frame constants 9 and 81; 100 tensor checks PASS
+exact three-level commutators for one edge, path and triangle PASS
+Delta: 50 scalar phi^6 brackets on 81 edges PASS
+Delta Green shells {'160/891': 1, '19/891': 2, '16/891': 4, '-8/891': 8, '-37/1782': 4, '-31/1782': 8}
+open Green shells {'-11/486': 8, '-5/486': 12, '5/243': 6, '44/243': 1}
+torus Green shells {'44/243': 1, '5/243': 6, '-5/486': 12, '-11/486': 8}
+open vs torus: identical central kernel, distinct port operator PASS
+Delta centre-to-port drops Z:X:Y 47/297 16/99 16/99 relative 47:48:48
+theta 0.0 raw residual 32 -> 512 19.386708998886732 19.790436996473645 corrected -0.0007449768755911634
+theta 0.5 raw residual 32 -> 512 -0.08910052832989734 -0.0003548119583864917 corrected -0.0003548119583864917
+theta 1.0 raw residual 32 -> 512 -19.56491005554652 -19.79114662039041 corrected 3.535295882528544e-05
+PASS

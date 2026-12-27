@@ -1,0 +1,10 @@
+operator polynomials: ascending powers [(0, -324, 54, 90, -15, -6, 1), (0, -162, 27, 72, -12, -6, 1), (0, 162, 189, 18, -27, -3, 1)]
+frame classification (period, rank, distinct projections, short vectors, includes Z)
+(9, 2, 3, 6, False) 72
+(27, 4, 9, 12, False) 108
+(27, 6, 27, 72, True) 54
+A^2 U^t=3 U^t, U A U^t=0, both invariant 8-spaces certified
+M = 18*projector, A*M=-3*M, M mod 3 = A^4 mod 3, 45+72 lines, 135+216 pairs
+roots 72 rank 6 reflections 5184 arms [1, 2, 2]
+roots 240 rank 8 reflections 57600 arms [1, 2, 4]
+PASS

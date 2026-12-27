@@ -1,0 +1,18 @@
+12: 117 lines, 351 unique pairs, 13 plane projectors; exact reconstruction
+13: cubical ranks [26, 52, 26] Betti [1, 3, 3, 1] curl spectrum OK
+13b: 270 extra edge-disc pairs, rank 322; all directional windings verified
+13c: all 81 fourth moments, isotropic 26-neighbour stencil 16:4:1
+14: transfer, 501 frequencies, max relative error 8.26e-13
+15: nonlinear leakage and protected xyz mode; contraction 0.1987539
+    x13=1.003244471333, ||x-1||=0.005278729701, full Hessian min=2.964453599425
+16: D=3..26, simplex chain and 256 reversible codes OK
+17–18: local gauge and Gauss identity, max error 3.13e-10
+18: tower dimension 345 nonzero return, Schur reduction OK
+19: counts 13:72:182, mixer gap 38.43760813; alternate measure 26:72:182
+20: trace ratio 9/250, masses vs Koide incompatible as exact identities
+    119^2/135^2 - 10/13 = 1843/236925
+20b: exact neutral source, electrostatic energy scales as 1/epsilon
+21: three-outcome effects normalized, squared assignment fails additivity
+22: static lapse, full Ricci contraction and G00=0 verified
+23: exact paired dephasing subspace dimension 16777216
+PASS

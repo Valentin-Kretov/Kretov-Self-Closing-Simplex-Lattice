@@ -1,0 +1,18 @@
+ind, directions, contains Z, nil, period: (False, 1, False, 2, 9) count 4
+ind, directions, contains Z, nil, period: (False, 1, True, 2, 9) count 12
+ind, directions, contains Z, nil, period: (False, 3, False, 3, 9) count 36
+ind, directions, contains Z, nil, period: (True, 2, False, 5, 27) count 108
+ind, directions, contains Z, nil, period: (True, 2, True, 5, 27) count 54
+ind, directions, contains Z, nil, period: (True, 3, False, 3, 9) count 72
+432 symmetries; orbit 72 stabilizer 6 fixed triples [(1, 4, 8), (2, 5, 7), (3, 6, 9)]
+shears = tetracode, weights Counter({3: 8, 0: 1})
+dependent faces per choice of four lifts: Counter({1: 72, 4: 9})
+simple indices (0-based): [48, 56, 60, 63, 67, 69] arms [1, 2, 2]
+roots 72 rank 6 reflections 5184 PASS
+roots 6 rank 2 reflections 36 PASS
+simple indices (0-based): [48, 56, 63, 67, 69, 72, 74, 164] arms [1, 2, 4]
+roots 240 rank 8 reflections 57600 PASS
+mixed layers by last block [27, 27, 27, 27, 27, 27]
+fixed horizontal plane, 72/72 opposites match
+chosen E6 labeling: Gram mismatches under z -> z+x 1278 of 2556 unordered pairs
+PASS
