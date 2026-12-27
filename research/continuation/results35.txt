@@ -1,0 +1,6 @@
+b² = 0 h = 0 dlnN = 0 dlnB = 1
+s=5/4: (Fraction(15, 32), Fraction(1, 1), Fraction(46, 35), Fraction(35, 46), Fraction(875, 736), Fraction(115, 56))
+b² = 1/25 h = 25/4144 dlnN = -75/16576 dlnB = 16551/16576
+s=5/4: (Fraction(15, 32), Fraction(2727, 2759), Fraction(46, 35), Fraction(95445, 126914), Fraction(28853851504464000, 24467416205933101), Fraction(209070, 102083))
+24 Bloch extrapolations max abs error 8.499474457579481e-09
+PASS

@@ -1,5 +1,20 @@
 # Самозамкнутая симплексная решётка Кретова · K-SCSL
 
+**[Азбука](https://valentin-kretov.github.io/Kretov-Matrix-3.0/start.html) · [Башня](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/atlas.html) · [3D](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/resonances/) · [Три кутрита](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/lab.html) · [ИИ Ω](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/tree/main/pleroma27/) · [§§30–47](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/tree/main/research/continuation/)** · [English](README.en.md)
+
+[![От Матрицы Кретова 3.0 через Башню симплексов к тому же центру](docs/atlas.svg)](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/atlas.html)
+
+**Начните с одного вопроса.** Если два сигнала уравновесили друг друга, как отличить это состояние от тишины? [Проведите опыт](https://valentin-kretov.github.io/Kretov-Matrix-3.0/start.html) и проследите, как из трёх знаков возникает [Матрица Кретова 3.0](https://valentin-kretov.github.io/Kretov-Matrix-3.0/) — локальное ядро K-SCSL.
+
+| Что хочется понять | Куда перейти |
+|---|---|
+| Где находится наблюдатель и как читать знаки | [Азбука](https://valentin-kretov.github.io/Kretov-Matrix-3.0/start.html) · [Гид по модели](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/guide.html) |
+| Что происходит на каждом этаже | [Схемы Башни и склеек](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/atlas.html) · [Таблица резонансов](research/K-SCSL-Resonances.md) |
+| Как повторить расчёты | [Каталог Слоя 2](research/) · [Перенос, часы и нулевое поле](research/continuation/) |
+| Что можно запустить на телефоне | [Симулятор трёх кутритов](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/lab.html) · [3D-калькулятор](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/resonances/) |
+| Как обучается ядро | [PLEROMA-27 Ω](pleroma27/) · [Протокол измерений](pleroma27/qutrit_results.txt) |
+
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25661656.svg)](https://doi.org/10.5281/zenodo.25661656)
 
 K-SCSL · [10.5281/zenodo.25661656](https://doi.org/10.5281/zenodo.25661656) · v1.0.0 · [10.5281/zenodo.25661657](https://doi.org/10.5281/zenodo.25661657) · Матрица Кретова 3.0 · [10.5281/zenodo.24959836](https://doi.org/10.5281/zenodo.24959836)

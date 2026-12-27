@@ -1,5 +1,31 @@
 # PLEROMA-27 (KP27)
 
+**[Try the three-qutrit lab / RU](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/lab.html) · [Ω source](pleroma27_omega.py) · [New experiment](qutrit_lab.py) · [Raw output](qutrit_results.txt)**
+
+### What can three sensors see together?
+
+The [browser experiment](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/lab.html) estimates a hidden phase from simulated GHZ measurements. Every pair of qutrits is uniform. Their joint Fourier sum carries phase information. The simulator checks 243 angles using a full 3 × 3 × 3 state tensor. With a fresh preparation per shot, Bayesian inference over 243 bins gives a median circular error of **2.66°** over 100 trials of 81 shots.
+
+Run from the repository root with Python 3.10+, NumPy and CPU PyTorch 2.x
+
+~~~sh
+python3 pleroma27/qutrit_lab.py
+~~~
+
+The second experiment feeds Ω four complex Fourier moments as eight real channels. Each reference uses 243 draws. Targets are fresh measurements after a phase advance of π/3. No true phase labels are supplied to Ω. Three independent batches of 16 × 27 examples update the model. Each seed holds out 32 × 27 observations. The linear residual fits post-update errors accumulated across batches. Both linear solves use 0.1 diagonal regularization.
+
+| Mean held-out MSE, three seeds | Result |
+|---|---:|
+| Zero / repeat input | 0.279030 / 0.390729 |
+| Ω before training | 0.508916 |
+| Ω after updates 1 / 2 / 3 | 0.268470 / 0.253557 / 0.252885 |
+| Ω + linear residual | 0.039845 |
+| Ridge on the same inputs | 0.001375 |
+| Known instrument harmonics | 0.001212 |
+
+The strongest control uses the analytic moment $(2e^{iθ}+e^{-2iθ})/3$. Demodulation over four reference angles cancels the second harmonic. The linear baseline also beats Ω here. This measures a specific phase forecasting task on a classical simulator. The browser runs the Bayesian estimator, while the Python program runs both experiments.
+
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25661656.svg)](https://doi.org/10.5281/zenodo.25661656)
 
 K-SCSL · [10.5281/zenodo.25661656](https://doi.org/10.5281/zenodo.25661656) · v1.0.0 · [10.5281/zenodo.25661657](https://doi.org/10.5281/zenodo.25661657) · Kretov Matrix 3.0 · [10.5281/zenodo.24959836](https://doi.org/10.5281/zenodo.24959836)

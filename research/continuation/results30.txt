@@ -1,0 +1,13 @@
+100 random cases: brackets, gauge invariance, divergence, antisymmetry PASS
+n   scalar       transverse   absolute error   error ratio
+ 3  0.341958995  0.341958995  0.158041005      0.0000
+ 9  0.480019242  0.480019242  0.019980758      7.9097
+27  0.497747644  0.497747644  0.002252356      8.8710
+81  0.499749336  0.499749336  0.000250664      8.9856
+oblique n=3: gauge / (scalar/2) = 0.250000000
+oblique n=9: gauge / (scalar/2) = 0.883022222
+oblique n=27: gauge / (scalar/2) = 0.986522435
+oblique n=81: gauge / (scalar/2) = 0.998496471
+26 nonzero modes, one gauge direction, two transverse modes PASS
+728 nonzero modes, one gauge direction, two transverse modes PASS
+100 homogeneous anisotropies x 728 modes PASS

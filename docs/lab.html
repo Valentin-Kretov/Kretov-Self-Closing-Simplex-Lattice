@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Три кутрита и скрытая фаза — симулятор Кретова</title><meta name="description" content="Измерьте три кутрита прямо в браузере. Сравните два и три датчика, затем повторите обучение PLEROMA-27 Ω в PyTorch."><link rel="canonical" href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/lab.html">
+<meta property="og:url" content="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/lab.html"><meta property="og:title" content="Три кутрита и скрытая фаза — симулятор Кретова"><meta property="og:description" content="Измерьте три кутрита прямо в браузере. Сравните два и три датчика, затем повторите обучение PLEROMA-27 Ω в PyTorch."><meta property="og:image" content="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/cover.png"><meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Три кутрита и скрытая фаза — симулятор Кретова", "url": "https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/lab.html", "description": "Измерьте три кутрита прямо в браузере. Сравните два и три датчика, затем повторите обучение PLEROMA-27 Ω в PyTorch.", "inLanguage": "ru", "image": "https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/cover.png", "author": {"@type": "Person", "name": "Valentin A. Kretov", "sameAs": "https://orcid.org/0009-0008-8133-6169"}}</script>
+<style>*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:4vw;background:#071326;color:#cddced;font:18px/1.64 system-ui,sans-serif}h1,h2,b,strong{color:#fff}h1{font-size:clamp(34px,6vw,62px);letter-spacing:-.04em;line-height:1.07;margin:.43em 0}h2{font-size:29px;line-height:1.2;margin:1.65em 0 .45em}.tag{color:#ffce78;font:bold 14px/1.6 monospace;letter-spacing:.1em;margin-top:3em}section,table{background:#10253d;border:1px solid #2a435e;border-radius:18px;padding:clamp(12px,3vw,26px);margin:24px 0}a{color:#62e8dd}img,svg,table,input[type=range]{width:100%}input{accent-color:#50e5da}input[type=range]{margin:22px 0}tr{text-align:left}td,th{border-bottom:1px solid #38516d;padding:9px 5px}button,.btn{font:bold 16px/1.5 system-ui;padding:10px 15px;cursor:pointer;background:#50e5da;border:0;border-radius:9px;color:#092034;text-decoration:none;display:inline-block}button:hover,.btn:hover{background:#ffce78}.row{display:flex;flex-wrap:wrap;gap:8px}small,footer{color:#acbfd6}footer{margin-top:4em}svg{font-size:22px}table{font-size:clamp(14px,2vw,17px);padding:10px;overflow-wrap:anywhere}</style></head><body><header><b>KRETOV</b> / <a href="https://valentin-kretov.github.io/Kretov-Matrix-3.0/">Матрица 3.0</a> · <a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/">K-SCSL</a> · <a href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/guide-en.html">EN</a><div style="display:flex;flex-wrap:wrap;gap:7px;margin:18px 0"><a style="border:1px solid #34747e;color:#a6f9ed;background:#0a2133;text-decoration:none;padding:8px 13px;border-radius:9px;font:600 15px/1.5 system-ui" href="https://valentin-kretov.github.io/Kretov-Matrix-3.0/start.html">01 · Азбука</a><a style="border:1px solid #34747e;color:#a6f9ed;background:#0a2133;text-decoration:none;padding:8px 13px;border-radius:9px;font:600 15px/1.5 system-ui" href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/atlas.html">02 · Башня</a><a style="border:1px solid #34747e;color:#a6f9ed;background:#0a2133;text-decoration:none;padding:8px 13px;border-radius:9px;font:600 15px/1.5 system-ui" href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/lab.html">03 · Кутриты</a><a style="border:1px solid #34747e;color:#a6f9ed;background:#0a2133;text-decoration:none;padding:8px 13px;border-radius:9px;font:600 15px/1.5 system-ui" href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/resonances/">3D-ячейка</a><a style="border:1px solid #34747e;color:#a6f9ed;background:#0a2133;text-decoration:none;padding:8px 13px;border-radius:9px;font:600 15px/1.5 system-ui" href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/tree/main/pleroma27/">Ω · PyTorch</a><a style="border:1px solid #34747e;color:#a6f9ed;background:#0a2133;text-decoration:none;padding:8px 13px;border-radius:9px;font:600 15px/1.5 system-ui" href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/tree/main/research/continuation/">§§30–47</a></div></header><main><p class="tag">03 / ЭКСПЕРИМЕНТ • 3 КУТРИТА • 27 ИСХОДОВ</p>
+<h1>Что видно только втроём?</h1>
+<p>Представьте три циферблата. На каждом стрелка случайно указывает на одно из трёх делений. Даже две стрелки вместе ничего не выдают. Но сложите все три показания по модулю 3 — и проявится скрытый угол.</p>
+<section>
+<label for="angle">Задайте фазу источника <b id="truth"></b></label>
+<input id="angle" type="range" min="0" max="359" value="71">
+<div class="row"><button id="one">+1 измерение</button><button id="many">+81 измерение</button><button id="again">Сначала</button></div>
+<p id="report" aria-live="polite"></p>
+<svg id="clock" viewBox="0 0 640 205" role="img" aria-label="Распределение оценок фазы и вероятности сумм"></svg>
+<p id="last"></p>
+<small>Золотая метка — угол источника. Бирюзовая — круговое среднее оценки. Контур вокруг круга показывает, какие углы ещё вероятны. Столбцы справа — прогноз следующей суммы.</small>
+</section>
+<h2>Уберите один датчик</h2>
+<p>Переключите, что получает алгоритм. Каждое переключение начинает новый опыт. В режиме двух датчиков все девять пар одинаково вероятны. Сколько бы измерений вы ни сделали, оценка останется равномерной.</p>
+<label><input id="pair" type="checkbox"> Видны только первые два результата</label>
+<h2>Как это устроено</h2>
+<p>Симулятор готовит новое состояние (|000⟩ + eⁱᶿ|111⟩ + e²ⁱᶿ|222⟩)/√3 для каждого измерения. Цифры 0, 1, 2 здесь обозначают три базисных состояния кутрита. Для троичной записи остаток 2 читается как −1.</p>
+<p>После фазового сдвига r и преобразования Фурье на каждом кутрите вероятность класса k равна <strong>[1 + 2 cos(θ − r − 2πk/3)]² / 9</strong>. Каждая тройка этого класса в девять раз менее вероятна. При известных двух цифрах третья перебирает все три класса, поэтому сумма по ней всегда 1/9.</p>
+<p>Оценщик хранит веса 243 возможных углов. Получив k, он умножает каждый вес на вероятность исхода при соответствующем угле и нормирует сумму. Следующий сдвиг ставится на 30° впереди текущей оценки. Истинный угол использует только симулятор источника и счётчик ошибки. Один опыт может дать неточную оценку.</p>
+<h2>А чему научится Ω?</h2>
+<p>В браузере работает байесовский оценщик. В отдельном опыте на CPU потоковое ядро PLEROMA-27 Ω учится по самим измерениям. Ему показывают четыре серии отсчётов, затем сдвигают фазу на 60°. Задача — предсказать новые серии без подсказки истинного угла.</p>
+<table><tr><th>Метод</th><th>Средняя MSE ↓</th></tr><tr><td>Повтор входа</td><td>0,390729</td></tr><tr><td>Ω до обучения</td><td>0,508916</td></tr><tr><td>Ω после трёх обновлений</td><td>0,252885</td></tr><tr><td>Ω с линейной поправкой</td><td>0,039845</td></tr><tr><td>Линейная регрессия</td><td>0,001375</td></tr><tr><td>Известные гармоники прибора</td><td>0,001212</td></tr></table>
+<p>Три запуска, в каждом 864 отложенных примера. На этой задаче лучше всего использовать известный закон измерения. В отдельном тесте оценки фазы медианная ошибка после 81 измерения составила 2,66° по 100 опытам. Обе проверки используют классическое моделирование трёх кутритов.</p>
+<a class="btn" href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/tree/main/pleroma27/">Запустить опыт в PyTorch ↗</a>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), tau=Math.PI*2, deg=tau/360, grid=Array.from({length:243},(_,i)=>i*tau/243);
+const law=(a,k)=>((1+2*Math.cos(a-tau*k/3))/3)**2;
+let w,n,last;
+function estimate(){
+ const sum=f=>grid.reduce((a,t,i)=>a+w[i]*f(t),0),x=sum(Math.cos),y=sum(Math.sin);
+ return Math.hypot(x,y)<1e-10?null:Math.atan2(y,x);
+}
+function predict(a,k){return grid.reduce((s,t,i)=>s+w[i]*law(t-a,k),0)}
+function shot(){
+ const r=(estimate()??0)+Math.PI/6, a=Number($('angle').value)*deg-r,u=Math.random();
+ const k=u<law(a,0)?0:u<law(a,0)+law(a,1)?1:2;
+ const x=Math.floor(Math.random()*3),y=Math.floor(Math.random()*3),z=(6+k-x-y)%3;
+ last='Последний отсчёт  ·  '+x+'  '+y+'  '+($('pair').checked?'?':z+'  →  сумма '+k+' (mod 3)');
+ if(!$('pair').checked){
+ const norm=predict(r,k);
+ w=w.map((p,i)=>p*law(grid[i]-r,k)/norm);
+ }
+ n++;
+}
+function draw(){
+ const t=Number($('angle').value)*deg,e=estimate(),r=(e??0)+Math.PI/6;
+ $('truth').textContent=$('angle').value+'°';
+ $('report').textContent=n+' изм. · '+(e===null?'Все углы равновероятны':'Оценка '+((360+e/deg)%360).toFixed(1)+'° · ошибка '+(Math.acos(Math.cos(t-e))/deg).toFixed(1)+'°');
+ $('last').textContent=last;
+ const xy=(a,b)=>[105+b*Math.sin(a),102-b*Math.cos(a)],mx=Math.max(...w);
+ let svg='<circle cx="105" cy="102" r="72" stroke="#90a6c4" fill="none"/><polygon fill="#50e5da44" stroke="#50e5da" points="'+grid.map((v,i)=>xy(v,40+53*w[i]/mx).join(',')).join(' ')+'"/>';
+ function marker(a,color,b){let [x,y]=xy(a,b);return '<path d="M105 102 L'+x+' '+y+'" stroke="'+color+'" stroke-width="4"/>'}
+ svg+=marker(t,'#ffce78',86)+(e===null?'':marker(e,'#50e5da',61));
+ for(let k=0;k<3;k++){
+ const p=$('pair').checked?1/3:predict(r,k), y=44+59*k;
+ svg+='<rect x="272" y="'+(y-19)+'" width="'+260*p+'" height="21" rx="6" fill="#50e5da"/><text fill="white" x="235" y="'+y+'">'+k+'</text><text x="546" fill="white" y="'+y+'">'+(100*p).toFixed(1)+'%</text>';
+ }
+ $('clock').innerHTML=svg;
+}
+function reset(){w=grid.map(()=>1/grid.length);n=0;last='Выберите число измерений';draw()}
+$('angle').oninput=$('pair').onchange=$('again').onclick=reset;
+$('one').onclick=()=>{shot();draw()};
+$('many').onclick=()=>{for(let i=0;i<81;i++)shot();draw()};reset()
+})();
+</script>
+</main>
+<footer><a href="https://orcid.org/0009-0008-8133-6169">Валентин Александрович Кретов</a> · <a href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice">GitHub</a> · <a href="https://doi.org/10.5281/zenodo.25661656">DOI K-SCSL</a><div style="display:flex;flex-wrap:wrap;gap:7px;margin:18px 0"><a style="border:1px solid #34747e;color:#a6f9ed;background:#0a2133;text-decoration:none;padding:8px 13px;border-radius:9px;font:600 15px/1.5 system-ui" href="https://valentin-kretov.github.io/Kretov-Matrix-3.0/start.html">01 · Азбука</a><a style="border:1px solid #34747e;color:#a6f9ed;background:#0a2133;text-decoration:none;padding:8px 13px;border-radius:9px;font:600 15px/1.5 system-ui" href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/atlas.html">02 · Башня</a><a style="border:1px solid #34747e;color:#a6f9ed;background:#0a2133;text-decoration:none;padding:8px 13px;border-radius:9px;font:600 15px/1.5 system-ui" href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/lab.html">03 · Кутриты</a><a style="border:1px solid #34747e;color:#a6f9ed;background:#0a2133;text-decoration:none;padding:8px 13px;border-radius:9px;font:600 15px/1.5 system-ui" href="https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/resonances/">3D-ячейка</a><a style="border:1px solid #34747e;color:#a6f9ed;background:#0a2133;text-decoration:none;padding:8px 13px;border-radius:9px;font:600 15px/1.5 system-ui" href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/tree/main/pleroma27/">Ω · PyTorch</a><a style="border:1px solid #34747e;color:#a6f9ed;background:#0a2133;text-decoration:none;padding:8px 13px;border-radius:9px;font:600 15px/1.5 system-ui" href="https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/tree/main/research/continuation/">§§30–47</a></div></footer></body></html>

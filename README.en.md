@@ -1,5 +1,12 @@
 # Kretov Self-Closing Simplex Lattice (K-SCSL)
 
+**[English guide](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/guide-en.html) · [3D cell](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/resonances/) · [Qutrit lab / RU](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/lab.html) · [PyTorch Ω](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/tree/main/pleroma27/) · [Reproduce §§30–47](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/tree/main/research/continuation/)**
+
+[![From the 27-site cell to the simplex tower and back](docs/atlas.svg)](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/atlas.html)
+
+Start with [Kretov Matrix 3.0](https://valentin-kretov.github.io/Kretov-Matrix-3.0/), the local cell of K-SCSL. Explore the [tower and boundary identifications](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/atlas.html), inspect [the numerical checks](research/continuation/) or run the [three-qutrit experiment](pleroma27/qutrit_lab.py).
+
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25661656.svg)](https://doi.org/10.5281/zenodo.25661656)
 
 K-SCSL · [10.5281/zenodo.25661656](https://doi.org/10.5281/zenodo.25661656) · v1.0.0 · [10.5281/zenodo.25661657](https://doi.org/10.5281/zenodo.25661657) · Kretov Matrix 3.0 · [10.5281/zenodo.24959836](https://doi.org/10.5281/zenodo.24959836)

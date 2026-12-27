@@ -1,5 +1,8 @@
 # Исследования K-SCSL
 
+[§§30–47 · Часы, перенос и Выворот](continuation/) · [Симулятор](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/lab.html) · [Код эксперимента](../pleroma27/qutrit_lab.py)
+
+
 > По логике модели квантовая механика описывает состояния и переходы внутри решётки, а ОТО — изменение геометрии самой решётки.
 >
 > [Как читать модель](REVIEWER-RU.md) · [English guide](REVIEWER-EN.md) · [§§12–29. Геометрия и динамика](geometry/)
