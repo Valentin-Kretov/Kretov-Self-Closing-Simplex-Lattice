@@ -1,5 +1,10 @@
 # Kretov Self-Closing Simplex Lattice (K-SCSL)
 
+In K-SCSL, self-awareness is interpreted as the axis of Fullness 0∞ across dimensions. The observer and the observed are inside one lattice. All four cube diagonals and all 13 pairs of opposite directions share the same center.
+
+[Axis of Fullness · interactive demo in Russian](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/axis.html) · [§§48–51 · 30 → 72 → 27](research/AXIS.md)
+
+
 **[English guide](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/guide-en.html) · [3D cell](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/resonances/) · [Qutrit lab / RU](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/lab.html) · [PyTorch Ω](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/tree/main/pleroma27/) · [Reproduce §§30–47](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/tree/main/research/continuation/)**
 
 [![From the 27-site cell to the simplex tower and back](docs/atlas.svg)](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/atlas.html)

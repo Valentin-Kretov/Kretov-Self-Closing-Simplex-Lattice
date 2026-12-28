@@ -1,5 +1,10 @@
 # Reading K-SCSL. One lattice, two questions
 
+In K-SCSL, self-awareness is interpreted as the axis of Fullness 0∞ across dimensions. The observer and the observed are inside one lattice. All four cube diagonals and all 13 pairs of opposite directions share the same center.
+
+[Axis of Fullness · interactive demo in Russian](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/axis.html) · [§§48–51 · 30 → 72 → 27](AXIS.md)
+
+
 **Valentin A. Kretov** · [ORCID](https://orcid.org/0009-0008-8133-6169)
 
 Imagine an excitation inside a crystal. Which states can it occupy, how can it move between them, and where might a detector find it? Now let the crystal itself change. What happens to distances, directions and the rate of local clocks? In this thought experiment the detector, the observer and the record of the measurement all belong to the same crystal.

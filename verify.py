@@ -17,6 +17,9 @@ def rows(path):
 if __name__ == '__main__':
     with tempfile.TemporaryDirectory() as work:
         check('verify_kscsl.py', work)
+        check('axis.py', work, '--csv', 'axis.csv')
+        if rows(Path(work) / 'axis.csv') != rows(base / 'axis.csv'):
+            raise ValueError('Generated table differs: axis.csv')
         for script, table in [('verify_hidden.py', 'states.csv'), ('cycles.py', 'cycles.csv')]:
             check(script, work, '--csv')
             if rows(Path(work) / table) != rows(base / table):

@@ -1,5 +1,8 @@
 # Исследования K-SCSL
 
+[Ось Полноты · опыт в браузере](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/axis.html) · [§§48–51 · четыре сизигии и переход 30 → 72 → 27](AXIS.md)
+
+
 [§§30–47 · Часы, перенос и Выворот](continuation/) · [Симулятор](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/lab.html) · [Код эксперимента](../pleroma27/qutrit_lab.py)
 
 

@@ -74,3 +74,46 @@ assert 3.8<errors[0]/errors[1]<4.2
 print('G rank',np.linalg.matrix_rank(G),'H min',eigvalsh(M)[0])
 print('max relative energy errors',errors)
 print('K-SCSL reciprocal dynamics PASS')
+
+# §51. Orthogonal change of four-channel basis, preserving the original G and T.
+# The shared scalar and the central address are distinct coordinates.
+signs=((1,1,-1,-1),(1,-1,1,-1),(1,-1,-1,1))
+W4=np.array(((1,1,1,1),*signs),dtype=float)/2
+frame=np.vstack((U[3],T))
+O=W4.T@frame
+check(O.T@O,np.eye(4))
+check(W4[1:]@O,T)
+check(O@U[3],np.ones(4)/2)
+check(G@O.T,(g*np.outer(c,w)+b*F)@W4[1:])
+check(G@O.T@np.ones(4),np.zeros(27))
+check(O@K@O.T,K)
+W27=np.column_stack((np.ones(27)/np.sqrt(27),F))
+lift=W27@W4
+check(lift.T@lift,np.eye(4))
+check(F.T@lift,W4[1:])
+check(lift@np.ones(4)/2,np.ones(27)/np.sqrt(27))
+check(L@lift[:,0],F@W4[1:,0])
+print('Axis PASS | basis transport, unchanged G, K4 and 4 -> 27 -> 4 recovery')
+
+# One explicit family carrying all four amplitudes through higher channel counts.
+# Interior frames are a choice. Only their uniform columns are canonical.
+frames={4:W4.T,27:W27}
+for n in range(5,27):
+    Vn=np.zeros((n,4))
+    Vn[:,0]=1/np.sqrt(n)
+    for r in range(1,4):
+        Vn[:r,r]=1
+        Vn[r,r]=-r
+        Vn[:,r]/=np.sqrt(r*(r+1))
+    frames[n]=Vn
+route=sorted(frames)
+arrival=np.eye(4)
+for a,d in zip(route,route[1:]):
+    Jstep=frames[d]@frames[a].T
+    check(frames[d].T@frames[d],np.eye(4))
+    check(Jstep@frames[a],frames[d])
+    arrival=Jstep@arrival
+check(arrival,lift)
+check(arrival.T@arrival,np.eye(4))
+check(arrival[13],W4[0]/np.sqrt(27))
+print('Tower PASS | 4..27 channels | max lift error',np.max(abs(arrival-lift)))

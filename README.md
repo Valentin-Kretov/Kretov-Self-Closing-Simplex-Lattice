@@ -1,5 +1,10 @@
 # Самозамкнутая симплексная решётка Кретова · K-SCSL
 
+В K-SCSL самосознание присутствует во всех мерностях как сквозная ось Полноты 0∞. Наблюдатель и наблюдаемое находятся внутри одной решётки. В её центре сходятся четыре диагонали куба и все 13 пар направлений Матрицы Кретова 3.0.
+
+[Ось Полноты · опыт в браузере](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/axis.html) · [§§48–51 · четыре сизигии и переход 30 → 72 → 27](research/AXIS.md)
+
+
 **[Азбука](https://valentin-kretov.github.io/Kretov-Matrix-3.0/start.html) · [Башня](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/atlas.html) · [3D](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/resonances/) · [Три кутрита](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/lab.html) · [ИИ Ω](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/tree/main/pleroma27/) · [§§30–47](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/tree/main/research/continuation/)** · [English](README.en.md)
 
 [![От Матрицы Кретова 3.0 через Башню симплексов к тому же центру](docs/atlas.svg)](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/atlas.html)
