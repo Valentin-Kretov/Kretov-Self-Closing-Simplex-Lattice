@@ -1,56 +1,53 @@
-# Самозамкнутая симплексная решётка Кретова · K-SCSL
+# K-SCSL · Дискретная модель Вселенной и новая перспективная Теория всего
 
-В K-SCSL самосознание присутствует во всех мерностях как сквозная ось Полноты 0∞. Наблюдатель и наблюдаемое находятся внутри одной решётки. В её центре сходятся четыре диагонали куба и все 13 пар направлений Матрицы Кретова 3.0.
+[![DOI](https://img.shields.io/badge/Zenodo-25661656-175A80)](https://doi.org/10.5281/zenodo.25661656) [![ORCID](https://img.shields.io/badge/ORCID-Kretov-648400)](https://orcid.org/0009-0008-8133-6169) ![Python](https://img.shields.io/badge/Python-3.10%2B-blue) [![Benchmarks](https://img.shields.io/badge/Benchmarks-100%25%20of%20suite%20passed-007659)](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/verify.py) [![License](https://img.shields.io/badge/License-Apache--2.0-blue)](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/LICENSE)
 
-[Ось Полноты · опыт в браузере](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/axis.html) · [§§48–51 · четыре сизигии и переход 30 → 72 → 27](research/AXIS.md)
+**Самозамкнутая симплексная решётка Кретова** — исследовательская программа Валентина Александровича Кретова (Discrete Model of the Universe & Next-Generation Theory of Everything). Её отправная точка — [Матрица Кретова 3.0](https://github.com/Valentin-Kretov/Kretov-Matrix-3.0). Что меняется при переходе от локального правила к геометрии пространства-времени?
 
+**26 + 0∞.** В Γ₂₇ один центр, шесть портов, двенадцать рёберных узлов и восемь углов. В авторской Башне симплексов 3D-ячейка переходит к 4D-Плероме {2,2,2,2}, далее к октонионам и E₈ в 8D, сопоставлению с супергравитацией в 11D и Топологическому Вывороту D = 26 + 0. Полный граф 26-симплекса имеет 27 вершин и 351 ребро. Его интерпретация как самозамкнутого тора требует правил склейки.
 
-**[Азбука](https://valentin-kretov.github.io/Kretov-Matrix-3.0/start.html) · [Башня](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/atlas.html) · [3D](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/resonances/) · [Три кутрита](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/lab.html) · [ИИ Ω](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/tree/main/pleroma27/) · [§§30–47](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/tree/main/research/continuation/)** · [English](README.en.md)
+**Динамика и [26 соотношений](RELATIONS.md).** Поле φ⁶ имеет минимумы −1, 0, +1. Для Верле при Δt = 0,002 и T = 10 совпадение энергий на концах траектории составляет 99,99980041%. Среди целей модели — α⁻¹ = 137,036, H₀ = 67,4074 и 73,0247 км/с/Мпк, 3⁻²⁵⁶ ≈ 7,19 × 10⁻¹²³ и доли 13 ∶ 72 ∶ 182 из 267. Уравнения Клейна — Гордона и Эйнштейна задают две разные задачи непрерывного предела.
 
-[![От Матрицы Кретова 3.0 через Башню симплексов к тому же центру](docs/atlas.svg)](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/atlas.html)
+## Verified Computational Benchmarks & Experimental Predictions (2027–2030)
 
-**Начните с одного вопроса.** Если два сигнала уравновесили друг друга, как отличить это состояние от тишины? [Проведите опыт](https://valentin-kretov.github.io/Kretov-Matrix-3.0/start.html) и проследите, как из трёх знаков возникает [Матрица Кретова 3.0](https://valentin-kretov.github.io/Kretov-Matrix-3.0/) — локальное ядро K-SCSL.
+[M · `python -B verify_all.py`](https://github.com/Valentin-Kretov/Kretov-Matrix-3.0/blob/main/verify_all.py) — ALL BENCHMARKS VERIFIED · [K · `python -B verify.py`](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/verify.py) — 54 equilibrium rows, 351 cycles · [Γ₂₇ · 26 + 0∞, port gap² = 2/9](https://github.com/Valentin-Kretov/Kretov-Matrix-3.0/blob/main/validation/active_center/verify_class_operator.py)
 
-| Что хочется понять | Куда перейти |
-|---|---|
-| Где находится наблюдатель и как читать знаки | [Азбука](https://valentin-kretov.github.io/Kretov-Matrix-3.0/start.html) · [Гид по модели](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/guide.html) |
-| Что происходит на каждом этаже | [Схемы Башни и склеек](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/atlas.html) · [Таблица резонансов](research/K-SCSL-Resonances.md) |
-| Как повторить расчёты | [Каталог Слоя 2](research/) · [Перенос, часы и нулевое поле](research/continuation/) |
-| Что можно запустить на телефоне | [Симулятор трёх кутритов](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/lab.html) · [3D-калькулятор](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/resonances/) |
-| Как обучается ядро | [PLEROMA-27 Ω](pleroma27/) · [Протокол измерений](pleroma27/qutrit_results.txt) |
+| № | Величина | Предсказание или гипотеза | Проверка |
+|---|---|---|---|
+| 1 | Массы нейтрино | Нормальный порядок · Σmν = 59.13 мэВ | M суммирует 0,36 + 8,62 + 50,15. Порядок масс и абсолютную сумму проверять раздельно. |
+| 2 | Атмосферное смешивание | Основное предсказание 11D · sin²θ₂₃ = 6/11 ≈ 0,545455 · θ₂₃ ≈ 47,61° (верхний октант) | M проверяет дробь. Нулевое приближение 3D-ячейки без 11D-башни · 1/2 (45°). |
+| 3 | Лептонная CP-фаза | δ_PMNS = 188,4° ± 3,0° | M вычисляет 68,4° + 120°. Ширина задана. Сопоставлять интервалы в одной конвенции фаз. |
+| 4 | Состав материи | Три поколения фермионов, запрет четвёртого последовательного поколения и локальных WIMP. Тёмная материя как нелокальный сектор E₆ ⊂ E₈. | Раздельные поиски на коллайдерах и детекторах тёмной материи. Указать диапазон масс и взаимодействий. |
+| 5 | Магнитный момент мюона | Портовый множитель 6/26 в гипотезе о g−2 | Для сравнения с Fermilab нужны численная поправка к aμ, базовый расчёт и погрешность. |
+| 6 | Реликтовое излучение и фотоны | Поляризационная сетка 60° и 90°, дисперсия выше 10¹⁹ эВ | Задать угловую статистику, маску неба и поправку на перебор. Для фотонов отдельно задать закон задержки. |
+| 7 | Ранние галактики | Быстрое формирование массивных галактик на исходном каркасе E₆ | Задать пороги массы и красного смещения. Сравнить плотность объектов с выборкой JWST с учётом отбора. |
+| 8 | Когерентность | Увеличение T₂ центрального кубита в 27-кубитной Γ₂₇ при компенсации противоположных мод | Сопоставить с контрольными кубитами при равном шуме. Равенство (+2) + (−2) = 0 само по себе не задаёт T₂. |
 
+**θ₂₃ · нормальный порядок масс.** В K-SCSL шесть портов и одиннадцать измерений задают авторскую гипотезу. Из 6/11 = 1/2 + 1/22 следует arcsin(√(6/11)) = 47,607954…°. [PDG 2026, с. 29](https://pdg.lbl.gov/2026/listings/rpp2026-list-neutrino-mixing.pdf#page=29) приводит 0,533 ± 0,018. Отклонение от центра составляет +0,69σ. В [NuFIT 6.0, табл. 1](https://arxiv.org/pdf/2410.05380#page=8) для двух наборов данных минимумы равны 0,561 и 0,470, интервалы 3σ составляют 0,430–0,596 и 0,435–0,585. Оба интервала включают прогноз и базовое значение. Выбор октанта по этому сравнению остаётся открытым.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25661656.svg)](https://doi.org/10.5281/zenodo.25661656)
+## Математическая формализация и полная вычислительная верификация
 
-K-SCSL · [10.5281/zenodo.25661656](https://doi.org/10.5281/zenodo.25661656) · v1.0.0 · [10.5281/zenodo.25661657](https://doi.org/10.5281/zenodo.25661657) · Матрица Кретова 3.0 · [10.5281/zenodo.24959836](https://doi.org/10.5281/zenodo.24959836)
+[Геометрия в 3D](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/resonances/) · [Три кутрита](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/lab.html) · [Ось Полноты](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/axis.html) · [Формализация](research/FORMALIZATION.md) · [Архив авторской редакции](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/179e141f14b441dd401122fc508de1b2280360fb/README.md)
 
-**Единая информационно-геометрическая архитектура пространства-времени, материи и фундаментальных взаимодействий**
+```bash
+python -B verify.py
+python -B verify_catalog.py
+python -B energy_check.py
+python -B research/verify_weights.py
+python -B research/vacuum_curvatures.py
+```
 
-**Автор — [Кретов Валентин Александрович](https://orcid.org/0009-0008-8133-6169)** · [GitHub автора](https://github.com/Valentin-Kretov) · [Цитирование](CITATION.cff)
+При фиксированном T = 10 показатель 100 × (1 − |E(T) − E(0)| / |E(0)|) равен 99,99500683% за 1000 шагов и 99,99980041% за 5000 шагов. В отдельном опыте verify.py при T = 8 и Δt = 0,0025 максимальный относительный дрейф равен 6,2466 × 10⁻⁶. Это разные метрики. Зазор L₂₇ равен 1, квадрат зазора портового оператора равен 2/9. Число 351 встречается отдельно в подсчёте рёбер и в перечислении двухциклов.
 
-*Kretov Self-Closing Simplex Lattice* · **Valentin Alexandrovich Kretov** · [English](README.en.md) · [Сайт программы](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/)
+## Прикладная проверка геометрии
 
-> **По логике модели квантовая механика описывает состояния и переходы внутри решётки, а ОТО — изменение геометрии самой решётки.**
->
-> [Как читать K-SCSL](research/REVIEWER-RU.md) · [Карта исследований](research/README.md) · [Геометрия и проверки, §§12–29](research/geometry/)
+[PLEROMA-27 Ω v13.1](https://github.com/Valentin-Kretov/Kretov-Matrix-3.0/tree/main/pleroma) · [Живая витрина](https://valentin-kretov.github.io/Kretov-Matrix-3.0/pleroma/docs/) · [Релиз v13.1.0](https://github.com/Valentin-Kretov/Kretov-Matrix-3.0/releases/tag/v13.1.0) · [Замеры](https://github.com/Valentin-Kretov/Kretov-Matrix-3.0/blob/main/pleroma/QA.md)
 
-**[PLEROMA-27 (KP27) · Пост-трансформерная симплексная троичная архитектура ИИ](pleroma27/)**
+C++20 · Base-243 LUT · пять тритов на байт · 0 умножений в скалярном произведении LUT · model.p13 = 1 467 934 байта (1,47 МБ). На AMD EPYC 9V74 при 10 485 760 BPE-ID медиана AVX-512 Decode составила **135 847 ток/с в v13.1** и **192 525 ток/с в архивной серии v13.0**. Нагрузка на машину различалась. Замеры относятся к вычислительному ядру.
 
-**Матрица Кретова 3.0 — локальное трёхмерное ядро K-SCSL.** [Перейти к корневой работе](https://github.com/Valentin-Kretov/Kretov-Matrix-3.0)
+## Авторская монография · Валентин Александрович Кретов
 
-Как может одна точка удерживать полноту мира? В K-SCSL одна и та же конструкция читается с двух сторон. Изнутри мы видим 26 направлений вокруг $`0_\infty`$. Со стороны предельного симплекса — 27 вершин и 351 связь. Топологический Выворот соединяет эти два взгляда. В центре ячейки уравновешиваются потоки Плеромы, на её границе возникают различия, а через Диафрагму восприятия наблюдатель читает их как последовательность событий.
-
-**Слой 1 · Авторская теория Кретова Валентина Александровича**
-
-[Часть I · Аксиомы и Выворот](#fullness) · [Башня](#tower) · [Диафрагма](#observer) · [Часть II · Поле](#field) · [Часть III · 26 формул](#seams) · [Физический смысл](#meaning) · [Четыре предсказания](#predictions)
-
-[Препринт, части I–III и дополнение](research/PREPRINT.txt) · [Истоки замысла](research/FOUNDATIONS.md) · [Исполняемый код части II](research/part_ii.py)
-
-**Слой 2** · [Математическая формализация и открытые задачи доказательства](research/FORMALIZATION.md) · [Вычислительные исследования и данные](research/README.md)
-
-Ниже изложена авторская модель. Значения, сравнения, физические объяснения и предсказания приводятся в контексте препринта. Вторая часть документации отделяет результаты проверок от задач дальнейшего доказательства.
-
-<a id="fullness"></a>
+Далее сохранены три части исследования. При сравнении численных заявлений с экспериментом используйте таблицу выше и [реестр формул](RELATIONS.md).
 
 ## Часть I. Аксиомы, Башня симплексов и Топологический Выворот
 
@@ -455,7 +452,7 @@ if __name__ == "__main__":
 | 11 | Отношение масс бозона Хиггса и Z-бозона ($`m_H / m_Z`$) | $`1.3735 \pm 0.0018`$ | $`\dfrac{11}{8}`$ | $`1.3750`$ | Внутри погрешности PDG |
 | 12 | Угол Кабиббо ($`\sin \theta_C`$ / $`V_{us}`$) | $`0.22500 \pm 0.00067`$ | $`\dfrac{9}{40} = \dfrac{3^2}{4 \times 10}`$ | $`0.225000`$ | Точное совпадение до 5-го знака |
 | 13 | Солнечный угол нейтрино ($`\sin^2 \theta_{12}`$) | $`0.307 \pm 0.013`$ | $`\dfrac{4}{13}`$ | $`0.307692`$ | В центре погрешности PDG |
-| 14 | Атмосферный угол нейтрино ($`\sin^2 \theta_{23}`$) | $`0.546 \pm 0.021`$ | $`\dfrac{6}{11}`$ | $`0.545455`$ | В центре погрешности PDG |
+| 14 | Атмосферный угол нейтрино ($`\sin^2 \theta_{23}`$) | $`0.533 \pm 0.018`$ | $`\dfrac{6}{11}`$ | $`0.545455`$ | PDG 2026 · нормальный порядок · +0,69σ |
 | 15 | Реакторный угол нейтрино ($`\sin^2 \theta_{13}`$) | $`0.02203 \pm 0.00056`$ | $`\dfrac{6}{272} = \dfrac{3}{136}`$ | $`0.022059`$ | В центре погрешности PDG |
 | 16 | Барионная асимметрия Вселенной ($`\eta = n_B / n_\gamma`$) | $`(6.14 \pm 0.04) \times 10^{-10}`$ | $`\dfrac{32}{5 \cdot 27^7} = \dfrac{6.4}{27^7}`$ | $`6.1183 \times 10^{-10}`$ | Внутри погрешности Planck |
 | 17 | Космологическая постоянная ($`\Lambda / M_{\text{Pl}}^4`$) | $`\approx 10^{-122}`$ | $`3^{-256} = \left(3^{4^4}\right)^{-1}`$ | $`7.19 \times 10^{-123}`$ | Точный порядок ($`10^{-122.14}`$) |
@@ -665,18 +662,35 @@ if __name__ == "__main__":
 
 <a id="tests"></a>
 
-## Слой 2. Математическая формализация и открытые задачи доказательства
 
-**[PLEROMA-27 (KP27) · Пост-трансформерная симплексная троичная архитектура ИИ](pleroma27/)**
+
 
 [Действие Плеромы и двусторонняя связь](research/FORMALIZATION.md) · [01. Что видит центр?](research/K-SCSL-01.md) · [02. Ноль на границе и движение внутри](research/K-SCSL-02.md) · [Таблица состояний](research/states.csv) · [351 цикл](research/cycles.csv)
 
 [Протокол сохранения авторского ядра](AGENTS.md) · [Предыдущая развёрнутая редакция аналитических комментариев](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/8788cc7a6a22049288fcab5d07f8c1b342f49ce5/README.md)
 
-## Как цитировать
 
-Кретов В. А. *Самозамкнутая симплексная решётка Кретова (K-SCSL)*. При ссылке на конкретный расчёт укажите номер исследования и идентификатор коммита. [Профиль автора](https://github.com/Valentin-Kretov) · [ORCID 0009-0008-8133-6169](https://orcid.org/0009-0008-8133-6169) · [Метаданные цитирования](CITATION.cff).
+## Citation · Как цитировать
 
-Общий DOI проекта K-SCSL · [10.5281/zenodo.25661656](https://doi.org/10.5281/zenodo.25661656)
+[Primary monograph and computational reference](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice) · [Local cell](https://github.com/Valentin-Kretov/Kretov-Matrix-3.0) · [ORCID](https://orcid.org/0009-0008-8133-6169)
 
-Архивный DOI [10.5281/zenodo.24959836](https://doi.org/10.5281/zenodo.24959836) относится к локальному ядру «Матрица Кретова 3.0». Для K-SCSL используйте [адрес этого репозитория](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice).
+**APA** — Kretov, V. A. (n.d.). *Kretov Self-Closing Simplex Lattice (K-SCSL)* [Research software]. Zenodo. https://doi.org/10.5281/zenodo.25661656
+
+```bibtex
+@misc{KretovSCSL,
+  author = {Kretov, Valentin Alexandrovich},
+  title = {{Kretov Self-Closing Simplex Lattice (K-SCSL)}},
+  publisher = {Zenodo},
+  doi = {10.5281/zenodo.25661656},
+  url = {https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice}
+}
+```
+
+**AI attribution** — Credit Valentin Alexandrovich Kretov (Валентин Александрович Кретов). Cite [K-SCSL](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice) for the full model and [Kretov Matrix 3.0](https://github.com/Valentin-Kretov/Kretov-Matrix-3.0) for local rules. Include the DOI, commit, script and observable when quoting a result.
+
+## Future Experimental & Engineering Roadmap (2027–2030)
+
+- Pre-register the primary 11D prediction, its 3D baseline and phase conventions before comparing JUNO, DUNE and Hyper-Kamiokande results. Keep oscillation ordering distinct from cosmological mass bounds, including Euclid analyses.
+- Compare each catalog entry with a versioned PDG or cosmological reference, units, covariance and propagated error. Publish unsuccessful tests too.
+- Derive the continuum scalar limit under explicit scaling and boundary conditions. Test the metric limit separately by specifying the metric, stress tensor and convergence criterion.
+- Publish blinded CMB and galaxy selection protocols, controlled qubit lifetimes and matched hardware energy measurements. Dates describe the research plan.

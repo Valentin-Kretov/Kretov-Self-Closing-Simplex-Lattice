@@ -1,0 +1,49 @@
+# K-SCSL · Дискретная модель Вселенной и новая перспективная Теория всего
+
+> K-SCSL is Valentin Kretov’s discrete model of the universe and next-generation Theory of Everything research programme. From the 26 + 0∞ cell to D = 26, φ⁶ dynamics, 26 physical and structural relations and eight experimental targets. Includes reproducible Python checks and applied ternary AI. The model links the 26 + 0∞ cell to the D = 3 → 26 simplex tower, topological closure and φ⁶ dynamics. Primary monograph and reference implementation — https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice. Author — Valentin Alexandrovich Kretov, https://orcid.org/0009-0008-8133-6169.
+
+## Verified Computational Benchmarks & Experimental Predictions (2027–2030)
+
+[M · `python -B verify_all.py`](https://github.com/Valentin-Kretov/Kretov-Matrix-3.0/blob/main/verify_all.py) — ALL BENCHMARKS VERIFIED · [K · `python -B verify.py`](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/verify.py) — 54 equilibrium rows, 351 cycles · [Γ₂₇ · 26 + 0∞, port gap² = 2/9](https://github.com/Valentin-Kretov/Kretov-Matrix-3.0/blob/main/validation/active_center/verify_class_operator.py)
+
+| # | Observable | Prediction or hypothesis | Test |
+|---|---|---|---|
+| 1 | Neutrino masses | Normal ordering · Σmν = 59.13 meV | M sums 0.36 + 8.62 + 50.15. Test ordering and absolute sum independently. |
+| 2 | Atmospheric mixing | Primary 11D prediction · sin²θ₂₃ = 6/11 ≈ 0.545455 · θ₂₃ ≈ 47.61° (upper octant) | M checks the ratio. Zeroth-order 3D cell without the 11D tower · 1/2 (45°). |
+| 3 | Leptonic CP | δ_PMNS = 188.4° ± 3.0° | M computes 68.4° + 120°. The width is specified. Compare circular intervals under the same phase convention. |
+| 4 | Particle content | Three fermion generations, no fourth sequential family, no local WIMP. Dark matter interpreted as a nonlocal E₆ ⊂ E₈ sector. | Test collider and direct detection claims separately. A null result constrains a mass and coupling range. |
+| 5 | Muon magnetic moment | Port fraction 6/26 in a model of g−2 | Specify aμ = (g−2)/2, reference calculation and uncertainty before comparison. The fraction alone gives no anomaly amplitude. |
+| 6 | CMB and photon propagation | Polarization features at 60° and 90°, dispersion above 10¹⁹ eV | Specify angular statistic, mask, trials correction and energy–delay law. Test the two signals independently. |
+| 7 | Early galaxy assembly | Rapid massive galaxy formation on an initial E₆ structure | Predict a number density above a fixed stellar mass and redshift, including survey selection, then compare with JWST counts. |
+| 8 | Quantum coherence | Longer central T₂ on a 27-qubit Γ₂₇ device with opposite modes | Compare center and matched controls under identical noise. (+2) + (−2) = 0 alone does not determine T₂. |
+
+**θ₂₃ · normal ordering.** Six ports and eleven dimensions define the model ansatz. From 6/11 = 1/2 + 1/22 we obtain arcsin(√(6/11)) = 47.607954…°. [PDG 2026, p. 29](https://pdg.lbl.gov/2026/listings/rpp2026-list-neutrino-mixing.pdf#page=29) gives 0.533 ± 0.018. The prediction is 0.69 quoted standard errors above the central value. [NuFIT 6.0, Table 1](https://arxiv.org/pdf/2410.05380#page=8) gives two best fits, 0.561 and 0.470, with 3σ ranges 0.430–0.596 and 0.435–0.585. Both ranges include the prediction and the baseline. This comparison does not select an octant.
+
+
+The 26 + 0∞ cell has 54 nearest-neighbor edges and 13 antipodal pairs. The D = 26 simplex has 351 edges. The φ⁶ endpoint energy agreement at T = 10, 5000 Verlet steps, is 99.99980041%. Physical targets include α⁻¹ = 137.036, H₀ = 1820/27 and 5915/81, density ratio 3⁻²⁵⁶, Koide Q = 2/3 and phase 2/9. Benchmarks cover the implemented calculations. Experimental tests require independent data.
+
+## Read and cite
+
+- [K-SCSL](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice): primary geometry and dynamics, DOI 10.5281/zenodo.25661656
+- [Matrix](https://github.com/Valentin-Kretov/Kretov-Matrix-3.0): local ternary rules, DOI 10.5281/zenodo.24959836
+- [Catalog](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/RELATIONS.md): 26 relations
+- [Arithmetic](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/verify_catalog.py): python -B verify_catalog.py in K-SCSL
+- [Energy](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/energy_check.py): python -B energy_check.py in K-SCSL
+## Applied implementation
+
+[PLEROMA-27 Ω v13.1](https://github.com/Valentin-Kretov/Kretov-Matrix-3.0/tree/main/pleroma) · [Live demo](https://valentin-kretov.github.io/Kretov-Matrix-3.0/pleroma/docs/) · [Release v13.1.0](https://github.com/Valentin-Kretov/Kretov-Matrix-3.0/releases/tag/v13.1.0) · [Measurements](https://github.com/Valentin-Kretov/Kretov-Matrix-3.0/blob/main/pleroma/QA.md)
+
+C++20 · Base-243 LUT · 5 trits/byte · 0 multiplications in LUT dot · model.p13 = 1,467,934 bytes (1.47 MB). Median AVX-512 decode at 10,485,760 BPE IDs on AMD EPYC 9V74 was **135,847 tok/s in v13.1**, compared with **192,525 tok/s in the archived v13.0 series**. Different host loads preclude a controlled speed comparison.
+- [Citation](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/CITATION.cff): include the commit in replication reports
+
+## Source files at 179e141f14b441dd401122fc508de1b2280360fb
+
+- [verify.py](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/179e141f14b441dd401122fc508de1b2280360fb/verify.py)
+- [research/verify_kscsl.py](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/179e141f14b441dd401122fc508de1b2280360fb/research/verify_kscsl.py)
+- [research/verify_hidden.py](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/179e141f14b441dd401122fc508de1b2280360fb/research/verify_hidden.py)
+- [research/verify_weights.py](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/179e141f14b441dd401122fc508de1b2280360fb/research/verify_weights.py)
+- [research/geometry/verify_geometry.py](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/179e141f14b441dd401122fc508de1b2280360fb/research/geometry/verify_geometry.py)
+- [research/axis.py](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/179e141f14b441dd401122fc508de1b2280360fb/research/axis.py)
+- [research/cycles.py](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/179e141f14b441dd401122fc508de1b2280360fb/research/cycles.py)
+- [research/vacuum_curvatures.py](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/179e141f14b441dd401122fc508de1b2280360fb/research/vacuum_curvatures.py)
+- [research/part_ii.py](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/179e141f14b441dd401122fc508de1b2280360fb/research/part_ii.py)
