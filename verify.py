@@ -26,6 +26,7 @@ if __name__ == '__main__':
         check('verify_corner.py', work)
         check('verify_albert.py', work)
         check('verify_mass_operator.py', work)
+        check('verify_delta_cp.py', work)
         check('compare_nufit61.py', work)
         check('axis.py', work, '--csv', 'axis.csv')
         if rows(Path(work) / 'axis.csv') != rows(base / 'axis.csv'):
