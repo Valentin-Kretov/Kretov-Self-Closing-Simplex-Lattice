@@ -40,6 +40,8 @@ def exact():
     for axis in range(3):
         v = [int(i in N[C] and x[axis] != 0) for i,x in enumerate(X)]
         require(sum(v) == 2 and dot(odd, v) == 0, "pair support")
+        dipole = [x[axis]*on for x,on in zip(X,v)]
+        require(not any(project(dipole)), "antisymmetric pair")
         pairs.append(project(v))
     # Contrasts of the three two-end probes, still without 1/sqrt(2).
     mean = [sum(row)/3 for row in zip(*pairs)]
@@ -58,7 +60,10 @@ def exact():
     # H=P3 |C><C| P3 on the full graph, with exact eigenpair and nullspace.
     require([center[C]*x for x in center] == [gain*x for x in center], "bright")
     require(all(v[C] == 0 for v in d), "dark")
-    require(project(delta(C)) != delta(C), "bare pulse mixes sectors")
+    bare = [gain*x for x in delta(C)]
+    require(project(bare) != bare, "bare pulse mixes sectors")
+    require(sum((x-y)**2 for x,y in zip(bare,project(bare))) == gain**2*(1-gain),
+            "exact unfiltered leakage")
     require(gain == F(2,9), "central weight")
     # Take the unforced phi^6 gradient outside the three-mode space.
     z = [F(x,4) for x in h[0]]
