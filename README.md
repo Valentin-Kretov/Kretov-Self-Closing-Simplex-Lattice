@@ -1079,6 +1079,10 @@ $$
 
 [Точная проверка совместных запусков](research/verify_joint_rest.py) · `python -B research/verify_joint_rest.py`.
 
+### Внутреннее движение при нулевом показании
+
+Как целое сохраняет различия, когда в центре виден ноль? В [локальном ядре Матрицы Кретова 3.0](https://github.com/Valentin-Kretov/Kretov-Matrix-3.0/blob/research/ternary-shell-balance/research/closure/RESULTS.md) этот вопрос проверяется через 44 отношения оболочки. В [исследовании циркуляции и Плеромы](research/CIRCULATION.md) те же балансы допускают три замкнутых контура фазового тока. Показано, при каких условиях центр различает их ориентацию. Устойчивость, перенос и гравитационный отклик проверяются отдельно.
+
 ## Citation · Как цитировать
 
 [Primary monograph and computational reference](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice) · [Local cell](https://github.com/Valentin-Kretov/Kretov-Matrix-3.0) · [ORCID](https://orcid.org/0009-0008-8133-6169)
