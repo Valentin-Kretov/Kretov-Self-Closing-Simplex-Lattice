@@ -18,6 +18,7 @@ if __name__ == '__main__':
     with tempfile.TemporaryDirectory() as work:
         check('verify_kscsl.py', work)
         check('verify_graphs.py', work)
+        check('verify_port_action.py', work)
         check('axis.py', work, '--csv', 'axis.csv')
         if rows(Path(work) / 'axis.csv') != rows(base / 'axis.csv'):
             raise ValueError('Generated table differs: axis.csv')
