@@ -2,7 +2,9 @@ name: K-SCSL verification and IndexNow
 on:
   push:
     branches: [main]
-    paths: ['verify.py', 'research/**', '.github/workflows/verify.yml']
+    paths: ['*.py', 'relations.tsv', 'research/**', '.github/workflows/verify.yml', 'docs/sitemap.xml', 'docs/robots.txt', 'docs/llms.txt', 'llms.txt']
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       notify:
@@ -19,8 +21,26 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy==2.3.5
       - name: Reproduce equilibria and cycles
-        run: python3 verify.py
+        run: python -B verify.py
+      - name: Check 26 relations and energy convergence
+        run: |
+          python -B verify_catalog.py
+          python -B energy_check.py
+          cmp llms.txt docs/llms.txt
+          python - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          root = Path('docs')
+          base = 'https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/'
+          expected = {base + str(f.relative_to(root)).removesuffix('index.html') for f in root.rglob('*.html')}
+          actual = [n.text for n in ET.parse(root/'sitemap.xml').iterfind('.//{*}loc')]
+          assert expected == set(actual) and len(actual) == len(expected)
+          PY
       - name: Notify IndexNow of published K-SCSL pages
         if: github.ref == 'refs/heads/main' && (inputs.notify || contains(github.event.head_commit.message, '[indexnow]'))
         run: |
