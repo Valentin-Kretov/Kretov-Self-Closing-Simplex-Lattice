@@ -95,6 +95,8 @@ $$
 
 Выполнить из корня K-SCSL `python -B research/verify_koide_flow.py` или `python -B verify.py`. В Matrix выполнить `python -B verify_axial_modes.py` или `python -B verify_all.py`. Используется стандартная библиотека Python. Рациональные тождества и численная проверка динамики разделены.
 
+[Следующий опыт без заданной площади импульса](FREE_CELL.md) · [Код](verify_free_cell.py)
+
 ## Литература
 
 * [P. Żenczykowski, Koide's Z₃-symmetric parametrization, quark masses and mixings, arXiv:1301.4143](https://arxiv.org/abs/1301.4143) — контекст циклической параметризации и угла 2/9.
