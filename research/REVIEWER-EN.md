@@ -25,7 +25,7 @@ The model has one shared centre of Fullness, $0_\infty$. The local cell has 26 p
 |---|---|
 | Centre | The address $(0,0,0)$. A zero reading does not specify the complete state |
 | Memory | A difference channel, previous field value or momentum. Each experiment identifies its carrier |
-| Pleroma | A four-level alphabet of 256 four-symbol words, or four independent amplitudes expressed through five constrained vertex values. An encoding connects these descriptions |
+| 4D subsystem | A four-level alphabet of 256 four-symbol words, or four independent amplitudes expressed through five constrained vertex values. An encoding connects these descriptions |
 | Aperture | A projector, a set of measurements or an adaptive reading protocol |
 | Inversion | An address identification and a return map. Torus topology also requires explicit gluing |
 | Time | Computational step, phase and measured duration are distinct quantities |
