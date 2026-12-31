@@ -33,14 +33,14 @@ class KretovSimplexLattice:
     return dict(zip(unique_evals, counts)), norm_evals
 
   def simulate_pleroma_projection(self, perturbation=0.0):
-    """2. Проекция 4D-Плеромы {2,2,2,2} (4-симплекс) в 3D через P_{4->3}."""
+    """2. Проекция 4D-подсистемы {2,2,2,2} (4-симплекс) в 3D через P_{4->3}."""
     s4 = np.zeros((5, 4))
     for i in range(4):
       s4[i, i] = 1.0
     s4[4, :] = (1.0 - np.sqrt(5.0)) / 4.0
     s4 -= s4.mean(axis=0)  # Центрирование в начале координат
 
-    # Состояние Плеромы (при perturbation=0 идеальный баланс)
+    # Состояние 4D-подсистемы (при perturbation=0 идеальный баланс)
     state_4d = np.array(
         [2.0 + perturbation, 2.0 - perturbation, 2.0, 2.0, 2.0]
     )
@@ -113,7 +113,7 @@ if __name__ == "__main__":
 
   norm_eq, vec_eq = model.simulate_pleroma_projection(perturbation=0.0)
   norm_br, vec_br = model.simulate_pleroma_projection(perturbation=1.0)
-  print("=== 2. ПРОЕКЦИЯ ПЛЕРОМЫ {2,2,2,2} ===")
+  print("=== 2. ПРОЕКЦИЯ 4D-ПОДСИСТЕМЫ {2,2,2,2} ===")
   print(f"Равновесие: норма 4D = {norm_eq:.2e}, отклик 3D = {vec_eq}")
   print(f"Флуктуация: норма 4D = {norm_br:.4f}, диполь 3D = {vec_br}\n")
 
