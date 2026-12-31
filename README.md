@@ -1,5 +1,10 @@
 # K-SCSL · Дискретная модель Вселенной и новая перспективная Теория всего
 
+**31.12.2026 · [Последний научный аудит](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/audit-ru.html) · [Latest research audit](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/audit-en.html)**
+
+[Матрица Кретова 3.0 · Геометрия и доказательства](https://valentin-kretov.github.io/Kretov-Matrix-3.0/audit-ru.html) · [Kretov Matrix 3.0 · Geometry and proofs](https://valentin-kretov.github.io/Kretov-Matrix-3.0/audit-en.html)  
+[K-SCSL · Динамика и предсказания](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/audit-ru.html) · [K-SCSL · Dynamics and predictions](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/audit-en.html)
+
 [![DOI](https://img.shields.io/badge/Zenodo-25661656-175A80)](https://doi.org/10.5281/zenodo.25661656) [![ORCID](https://img.shields.io/badge/ORCID-Kretov-648400)](https://orcid.org/0009-0008-8133-6169) ![Python](https://img.shields.io/badge/Python-3.10%2B-blue) [![Benchmarks](https://img.shields.io/badge/Benchmarks-100%25%20of%20suite%20passed-007659)](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/verify.py) [![License](https://img.shields.io/badge/License-Apache--2.0-blue)](https://github.com/Valentin-Kretov/Kretov-Self-Closing-Simplex-Lattice/blob/main/LICENSE)
 
 **Самозамкнутая симплексная решётка Кретова** — исследовательская программа Валентина Александровича Кретова (Discrete Model of the Universe & Next-Generation Theory of Everything). Её отправная точка — [Матрица Кретова 3.0](https://github.com/Valentin-Kretov/Kretov-Matrix-3.0). Что меняется при переходе от локального правила к геометрии пространства-времени?

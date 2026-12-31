@@ -1,5 +1,7 @@
 # K-SCSL · Геометрия и динамика одной решётки
 
+**31.12.2026 · [Последний научный аудит](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/audit-ru.html) · [Latest research audit](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/audit-en.html)**
+
 [Кретов Валентин Александрович](https://orcid.org/0009-0008-8133-6169) · [Как читать модель](../REVIEWER-RU.md) · [English guide](../REVIEWER-EN.md) · [Исследования](../README.md) · [§§1–11](../FORMALIZATION.md)
 
 **По логике модели квантовая механика описывает состояния и переходы внутри решётки, а ОТО — изменение геометрии самой решётки.** Наблюдатель и его часы принадлежат той же структуре. Начните с вопроса, который хотите проверить.

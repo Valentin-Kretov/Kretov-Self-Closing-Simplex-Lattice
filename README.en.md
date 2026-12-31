@@ -1,5 +1,10 @@
 # Kretov Self-Closing Simplex Lattice (K-SCSL)
 
+**31.12.2026 · [Последний научный аудит](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/audit-ru.html) · [Latest research audit](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/audit-en.html)**
+
+[Матрица Кретова 3.0 · Геометрия и доказательства](https://valentin-kretov.github.io/Kretov-Matrix-3.0/audit-ru.html) · [Kretov Matrix 3.0 · Geometry and proofs](https://valentin-kretov.github.io/Kretov-Matrix-3.0/audit-en.html)  
+[K-SCSL · Динамика и предсказания](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/audit-ru.html) · [K-SCSL · Dynamics and predictions](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/audit-en.html)
+
 In K-SCSL, self-awareness is interpreted as the axis of Fullness 0∞ across dimensions. The observer and the observed are inside one lattice. All four cube diagonals and all 13 pairs of opposite directions share the same center.
 
 [Axis of Fullness · interactive demo in Russian](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/axis.html) · [§§48–51 · 30 → 72 → 27](research/AXIS.md)

@@ -1,6 +1,6 @@
 # K-SCSL · 27. От шести портов к 240 векторам на одной ячейке
 
-[Ось Полноты · опыт в браузере](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/axis.html) · [§§48–51 · четыре сизигии и переход 30 → 72 → 27](../AXIS.md)
+[Ось Полноты · опыт в браузере](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/axis.html) · [§§48–51 · четыре пары полюсов и переход 30 → 72 → 27](../AXIS.md)
 
 Здесь получены 72 корня E₆ ранга 6. В §49 подсчитаны 72 кватернионные четверки ранга 4. Число совпадает, геометрия различна.
 
