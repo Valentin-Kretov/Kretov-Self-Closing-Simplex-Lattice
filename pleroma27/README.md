@@ -1,5 +1,7 @@
 # PLEROMA-27 (KP27)
 
+**31.12.2026 · [Последний научный аудит](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/audit-ru.html) · [Latest research audit](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/audit-en.html)**
+
 **[Try the three-qutrit lab / RU](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/lab.html) · [Ω source](pleroma27_omega.py) · [New experiment](qutrit_lab.py) · [Raw output](qutrit_results.txt)**
 
 ### What can three sensors see together?

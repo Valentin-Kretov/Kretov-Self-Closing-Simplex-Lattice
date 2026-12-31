@@ -1,5 +1,7 @@
 # Куда уходит сигнал, когда в центре ноль?
 
+**31.12.2026 · [Последний научный аудит](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/audit-ru.html) · [Latest research audit](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/audit-en.html)**
+
 [Ось Полноты · опыт в браузере](https://valentin-kretov.github.io/Kretov-Self-Closing-Simplex-Lattice/axis.html) · [§§48–51 · четыре сизигии и переход 30 → 72 → 27](../AXIS.md)
 
 
